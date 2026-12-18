@@ -1,9 +1,11 @@
-# Dabbarha (دبّرها) — 100% Custom Business Operations & Automation Systems
+# Dabbrha (دبّرها) — 100% Custom Business Operations & Automation Systems
 
-> Dabbarha builds 100% custom-tailored business automation systems for clinics, import/wholesale traders, real estate agencies, and training/travel companies—never rigid off-the-shelf software.
+> Dabbrha (دبّرها) builds 100% custom-tailored business automation systems for clinics, import/wholesale traders, real estate agencies, and training/travel companies—never rigid off-the-shelf software.
 
-## Core Positioning
+## Core Positioning (English)
+- **Brand:** Dabbrha (دبّرها)
 - **Focus:** 100% Custom Business Automation (تفصيل كامل 100% لعمليات الشركات)
+- **Region:** Jordan & Middle East (with full compliance with Jordan Personal Data Protection Law No. 24 of 2023)
 - **What we solve:** Silent operational leakage—slow inquiry replies, manual WhatsApp-to-Excel data entry, forgotten customer follow-ups, and unclear unit costs or profit margins.
 - **Key Differentiator:** Your system adapts to how your business works rather than forcing your team into rigid generic software templates. You only move to the monthly care plan after verifying measurable financial return in your own numbers.
 
@@ -24,7 +26,34 @@
 - **Monthly Care & Stability:** Fixed 250–600 JOD/month (covers 24/7 monitoring, maintenance, and support).
 - **Security & Privacy:** Role-based staff permissions, encrypted backups, server-side calculations, compliant with Jordan Personal Data Protection Law No. (24) of 2023.
 
-## Direct Contact
+---
+
+## الملخص التنفيذي بالعربية (Dabbrha | دبّرها)
+> **دبّرها (Dabbrha)** هي وكالة وشريك تقني متخصص في بناء **أنظمة تشغيل وأتمتة مخصصة 100% للشركات** في الأردن والمنطقة—مصممة على مقاس عملك بدلاً من إجبار فريقك على قوالب برامج جاهزة جامدة.
+
+### المشاكل التي تحلها دبّرها
+- **بطء الرد على استفسارات العملاء** على واتساب ومنصات التواصل (خصوصاً خارج أوقات الدوام) وضياع زبائن جاهزين للشراء.
+- **النقل اليدوي المتكرر** من المحادثات إلى الإكسل وضياع المتابعات والأوراق.
+- **عدم وضوح التكلفة الحقيقية وصافي الربح** خاصة للتجار والمستوردين (الشحن، الجمارك، فرق العملة).
+
+### القطاعات المستهدفة والحلول
+- **عيادات الأسنان والتجميل والليزر:** ردود فورية 24/7 على واتساب، حجز المواعيد تلقائياً، تذكيرات تقلل الغياب، ومتابعة المرضى المترددين، مع ملخص صباحي الساعة 8:00 صباحاً.
+- **التجار والمستوردين (خاصة من الصين) وتجار الجملة:** متابعة الشحنات، حساب التكلفة الفعلية للقطعة بعد الشحن والجمارك، تنبيهات إعادة الطلب قبل نفاد الأصناف، وكشف البضاعة الراكدة.
+- **شركات العقارات والمطورين:** تنظيم العروض، فرز المشترين الجادين حسب الميزانية والمنطقة فوراً، جدولة المعاينات، وتنبيه الإدارة إذا تأخر المندوب في المتابعة.
+- **الأكاديميات التدريبية وشركات السياحة والسفر:** استيعاب مئات الاستفسارات وقت الحملات الإعلانية، أرشفة ملفات وجوازات المسجلين، وتذكير تلقائي بالأقساط والمواعيد.
+
+### منهجية العمل في 4 خطوات
+1. **جلسة فحص مجانية (20 دقيقة):** تحديد أكبر 3 نقاط تسرب للوقت والأرباح بدون أي التزام.
+2. **بناء وربط النظام المخصص:** ربط قنوات الرسائل والمواعيد والمستودعات والفواتير 24/7.
+3. **ملخص الأرباح الصباحي (8:00 صباحاً):** تقرير يومي على هاتفك يوضح المبيعات وهوامش الربح والتنبيهات العاجلة.
+4. **التسليم والتدريب والتحقق من العائد:** اختبار ضغط للنظام ودليل عملي من صفحة واحدة، ولا تبدأ الباقة الشهرية إلا بعد قياس العائد الفعلي.
+
+### التسعير والأمان
+- **تأسيس وتصميم لمرة واحدة:** يُحدد حسب حجم وتعقيد سير العمل.
+- **رعاية شهرية ثابتة:** 250 – 600 دينار أردني شهرياً (تشمل المراقبة 24/7، الصيانة، والدعم المباشر).
+- **الخصوصية والأمان:** صلاحيات مفصولة للموظفين، حسابات محمية على الخادم، نسخ احتياطية مشفرة، والتزام كامل بقانون حماية البيانات الشخصية الأردني رقم (24) لسنة 2023.
+
+## Direct Contact | التواصل المباشر
 - **Website:** https://dabbrha.agency/
 - **Phone / WhatsApp:** +962781390959 (00962781390959)
 - **Email:** info@dabbrha.agency

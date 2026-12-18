@@ -639,7 +639,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       ],
     },
     footer: {
-      brandLine: 'دبّرها · Dabbarha',
+      brandLine: 'دبّرها · Dabbrha',
       tagline: 'أنظمة تشغيل ذكية لإيقاف هدر الوقت وضياع الزبائن',
       contactLabel: 'تواصل معنا مباشرة',
     },
@@ -668,7 +668,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
     },
   },
   en: {
-    brand: 'Dabbarha',
+    brand: 'Dabbrha',
     nav: [
       { id: 'leakage', label: 'Hidden Loss' },
       { id: 'sectors', label: 'Industries' },
@@ -687,7 +687,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       primaryCta: 'Book a Free 20-Min Business Audit',
       secondaryCta: 'Calculate Your Monthly Loss',
       primaryReassurance: '20-minute call · Zero obligation · See exactly where time and sales are leaking',
-      notListTitle: 'Why business owners choose Dabbarha:',
+      notListTitle: 'Why business owners choose Dabbrha:',
       notList: [
         'Built around your workflow—no rigid templates forcing your team to adapt',
         'More than simple chat replies—connects inquiries, schedules, and inventory end-to-end',
@@ -817,14 +817,14 @@ export const CONTENT: Record<Lang, ContentBundle> = {
         },
       ],
       modeBefore: 'Current Way',
-      modeAfter: 'With Dabbarha',
+      modeAfter: 'With Dabbrha',
     },
     sectors: {
       kicker: 'Built for Your Industry',
       title: 'Choose your sector to see how your daily operations transform',
       subtitle: 'Practical, proven systems tailored to eliminate daily friction and protect profit margins.',
-      beforeLabel: 'Before Dabbarha',
-      afterLabel: 'With Dabbarha',
+      beforeLabel: 'Before Dabbrha',
+      afterLabel: 'With Dabbrha',
       briefLabel: '8:00 AM Summary',
       ctaLabel: 'Book Audit for Your Sector',
       items: [
@@ -1095,14 +1095,14 @@ export const CONTENT: Record<Lang, ContentBundle> = {
     faq: {
       kicker: 'Direct Answers',
       title: 'Frequently Asked Questions About 100% Custom Systems',
-      subtitle: 'Clear, direct answers on how Dabbarha builds custom automation tailored exclusively to your company.',
+      subtitle: 'Clear, direct answers on how Dabbrha builds custom automation tailored exclusively to your company.',
       items: [
         {
-          q: 'How is Dabbarha different from off-the-shelf business software?',
-          a: 'Off-the-shelf software forces your team to bend its workflow around rigid templates. Dabbarha designs and builds a 100% custom operational system tailored around your exact pricing, messaging channels, appointments, inventory rules, and daily reporting.',
+          q: 'How is Dabbrha different from off-the-shelf business software?',
+          a: 'Off-the-shelf software forces your team to bend its workflow around rigid templates. Dabbrha designs and builds a 100% custom operational system tailored around your exact pricing, messaging channels, appointments, inventory rules, and daily reporting.',
         },
         {
-          q: 'Which companies benefit most from Dabbarha custom automation?',
+          q: 'Which companies benefit most from Dabbrha custom automation?',
           a: 'We specialize in businesses handling daily inquiries and high per-client value: dental and aesthetic clinics, import and wholesale traders, real estate brokerages and developers, and training academies or travel agencies.',
         },
         {
@@ -1118,13 +1118,13 @@ export const CONTENT: Record<Lang, ContentBundle> = {
           a: 'Every system enforces strict role-based staff permissions, server-verified pricing and cost calculations, encrypted backups, and full compliance with Jordan Personal Data Protection Law No. (24) of 2023.',
         },
         {
-          q: 'How can I book a free audit or reach Dabbarha directly?',
+          q: 'How can I book a free audit or reach Dabbrha directly?',
           a: 'Click any booking button on this page, call or message us on WhatsApp at +962 78 139 0959 (00962781390959), or email info@dabbrha.agency.',
         },
       ],
     },
     footer: {
-      brandLine: 'Dabbarha · دبّرها',
+      brandLine: 'Dabbrha · دبّرها',
       tagline: 'Smart operational systems that save time and stop customer loss',
       contactLabel: 'Contact Our Team',
     },

@@ -41,8 +41,8 @@ export default function App() {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     const pageTitle =
       lang === 'ar'
-        ? 'دبّرها (Dabbarha) – أنظمة أتمتة مخصصة 100% للشركات'
-        : 'Dabbarha (دبّرها) – Custom Business Automation Systems';
+        ? 'دبّرها (Dabbrha) – أنظمة أتمتة مخصصة 100% للشركات'
+        : 'Dabbrha (دبّرها) – Custom Business Automation Systems';
     const pageDesc =
       lang === 'ar'
         ? 'أنظمة تشغيل وأتمتة مفصلة 100% لشركتك: ردود واتساب فورية، تنظيم المواعيد والمستودعات، وملخص أرباحك الصباحي الساعة 8:00.'
