@@ -52,6 +52,7 @@ export interface MethodStage {
 export interface ContentBundle {
   brand: string;
   nav: { id: string; label: string }[];
+  projectsNavLabel: string;
   navCta: string;
   langToggle: string;
   themeDark: string;
@@ -131,7 +132,7 @@ export interface ContentBundle {
     pricingTitle: string;
     pricingAnchor: string;
     pricingTiers: { name: string; cadence: string; figure: string; desc: string }[];
-    founder: {
+    projectsPreview: {
       kicker: string;
       title: string;
       body: string;
@@ -202,6 +203,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       { id: 'methodology', label: 'كيف نشتغل؟' },
       { id: 'initiative', label: 'الورشات' },
     ],
+    projectsNavLabel: 'مشاريعنا',
     navCta: 'احجز فحص مجاني',
     langToggle: 'EN',
     themeDark: 'ليلي',
@@ -587,7 +589,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
           name: 'الاستدامة والمتابعة الشهرية',
           cadence: 'اشتراك شهري ثابت',
           figure: '250 – 600 د.أ / شهر',
-          desc: 'تشمل المراقبة الآلية للتشغيل 24/7، الصيانة الدورية، التحديثات، والدعم الشخصي خلال ساعات العمل (مع استجابة للأعطال الحرجة وفق الاتفاق).',
+          desc: 'تشمل المراقبة الآلية للتشغيل 24/7، الصيانة الدورية، التحديثات، والدعم الهندسي المباشر خلال ساعات العمل (مع استجابة للأعطال الحرجة وفق الاتفاق).',
         },
         {
           name: 'توسعات وميزات جديدة',
@@ -596,12 +598,12 @@ export const CONTENT: Record<Lang, ContentBundle> = {
           desc: 'إضافة فروع جديدة أو تقارير إضافية بسعر مستقل متى ما احتاج عملك يكبر.',
         },
       ],
-      founder: {
-        kicker: 'تواصل مباشر بدون وسطاء',
-        title: 'بتشتغل مباشرة مع المؤسس ومهندس النظام',
-        body: 'أنا مؤسس dabbrha ومهندس الأنظمة المسؤول شخصياً عن تحليل عملياتك، وبناء النظام، وتسليمه ومتابعته. بتتواصل معي مباشرة طوال المشروع—بدون مدراء حسابات أو نقل تفاصيل عبر وسطاء.',
-        badge: 'هندسة نشر ميداني مباشر (FDE) · عمّان، الأردن',
-        cta: 'تواصل معي مباشرة',
+      projectsPreview: {
+        kicker: 'أنظمة مبنية فعلياً (NDA)',
+        title: 'استعرض 6 مشاريع ومخططات معمارية في الأردن والسعودية',
+        body: 'التزاماً باتفاقيات عدم إفشاء الأسرار (NDA)، نعرض في صفحة مشاريعنا المخططات الهندسية النظيفة، التقنيات، والأثر التشغيلي لأنظمة المزادات، العيادات، الاستيراد، التعليم في تبوك، وبحث تدقيق نماذج AI المنشور على Zenodo.',
+        badge: 'الأردن وتبوك (السعودية) · محمية بـ NDA',
+        cta: 'تصفح مشاريعنا الآن',
       },
     },
     initiative: {
@@ -637,13 +639,13 @@ export const CONTENT: Record<Lang, ContentBundle> = {
     footer: {
       brandLine: 'دبّرها · dabbrha',
       tagline: 'عمّان، الأردن · هندسة الأنظمة التشغيلية المخصصة والأتمتة ووكلاء الذكاء الاصطناعي (ASaaS | FDE)',
-      contactLabel: 'تواصل معي مباشرة',
+      contactLabel: 'تواصل معنا مباشرة',
     },
     modal: {
       modeBusiness: 'فحص مجاني لعملي',
       modeWorkshop: 'الورشة المجانية للشباب',
       titleBusiness: 'احجز جلسة الفحص المجانية',
-      subtitleBusiness: 'اختر مجالك واكتب أكبر تحدي بتواجهه يومياً، وسأتواصل معك مباشرة لتحديد موعد مناسب.',
+      subtitleBusiness: 'اختر مجالك واكتب أكبر تحدي بتواجهه يومياً، وسيتواصل معك فريقنا الهندسي لتحديد موعد مناسب.',
       titleWorkshop: 'سجّل اهتمامك بالورشة المجانية',
       subtitleWorkshop: 'ورشات تطبيقية مجانية لبناء أنظمة عملية بالذكاء الاصطناعي. اترك بياناتك لتصلك الدعوة فور فتح التسجيل.',
       sectorLabel: 'مجال عملك',
@@ -658,7 +660,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       validationError: 'يرجى كتابة التفاصيل وإدخال رقم موبايل وبريد إلكتروني صحيحين.',
       submitError: 'تعذر حفظ الطلب تلقائياً الآن. يمكنك المحاولة مجدداً أو الإرسال مباشرة عبر واتساب.',
       successTitle: 'وصلنا طلبك بنجاح!',
-      successBody: 'تم تسجيل بياناتك بنجاح، وسأتواصل معك شخصياً خلال ساعات العمل القادمة (بحد أقصى 6 ساعات عمل). يمكنك أيضاً متابعة المحادثة على واتساب.',
+      successBody: 'تم تسجيل بياناتك بنجاح، وسيتواصل معك فريقنا خلال ساعات العمل القادمة (بحد أقصى 6 ساعات عمل). يمكنك أيضاً متابعة المحادثة على واتساب.',
       whatsappDirect: 'إرسال الملخص عبر واتساب',
       privacyNote: 'خصوصيتك محفوظة: تُستخدم بياناتك فقط للتواصل معك حول جلسة الفحص أو الورشة ولا تُشارك مع أي طرف ثالث.',
       close: 'إغلاق',
@@ -672,6 +674,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       { id: 'methodology', label: 'How It Works' },
       { id: 'initiative', label: 'Workshops' },
     ],
+    projectsNavLabel: 'Projects',
     navCta: 'Book Free Audit',
     langToggle: 'عربي',
     themeDark: 'Dark',
@@ -1057,7 +1060,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
           name: 'Monthly Care & Stability',
           cadence: 'Fixed monthly fee',
           figure: '250 – 600 JOD / mo',
-          desc: 'Covers automated 24/7 health monitoring, routine maintenance, updates, and direct founder support during business hours (with critical issue response per SLA).',
+          desc: 'Covers automated 24/7 health monitoring, routine maintenance, updates, and direct engineering support during business hours (with critical issue response per SLA).',
         },
         {
           name: 'Future Expansions',
@@ -1066,12 +1069,12 @@ export const CONTENT: Record<Lang, ContentBundle> = {
           desc: 'Add new branches, departments, or custom reports independently as you scale.',
         },
       ],
-      founder: {
-        kicker: 'Direct Builder Access',
-        title: 'Work directly with the founder & systems engineer',
-        body: 'I’m the founder of dabbrha and the engineer personally responsible for auditing your workflows, building your system, and supporting it post-launch. You communicate directly with the builder from day one—no middlemen or account managers.',
-        badge: 'Forward Deployed Engineering (FDE) · Amman, Jordan',
-        cta: 'Message Me Directly',
+      projectsPreview: {
+        kicker: 'Production Systems (NDA)',
+        title: 'Explore 6 engineered systems across Jordan & Saudi Arabia',
+        body: 'In strict compliance with signed NDAs, our Projects page presents clean architectural diagrams, tech stacks, and measured impact across e-commerce auctions, Amman clinics, FMCG imports, SME BI, Tabuk EdTech, and our published AI auditing research.',
+        badge: 'Jordan & Tabuk, KSA · NDA Protected',
+        cta: 'Explore Our Projects',
       },
     },
     initiative: {
@@ -1107,13 +1110,13 @@ export const CONTENT: Record<Lang, ContentBundle> = {
     footer: {
       brandLine: 'dabbrha · دبّرها',
       tagline: 'Amman, Jordan · Custom Operational Systems, AI Automation & Analytics (ASaaS | FDE)',
-      contactLabel: 'Message Me Directly',
+      contactLabel: 'Contact Our Team',
     },
     modal: {
       modeBusiness: 'Free Business Audit',
       modeWorkshop: 'Free Youth Workshop',
       titleBusiness: 'Book Your Free Business Audit',
-      subtitleBusiness: 'Pick your industry and share your biggest daily bottleneck. I’ll reach out directly within hours to schedule a short call.',
+      subtitleBusiness: 'Pick your industry and share your biggest daily bottleneck. Our engineering team will reach out within hours to schedule a short call.',
       titleWorkshop: 'Register for the Free Workshop',
       subtitleWorkshop: '100% free practical workshops on building real AI systems. Leave your details to receive the next cohort invite.',
       sectorLabel: 'Your Industry',
@@ -1128,7 +1131,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       validationError: 'Please add details, a valid phone number, and a valid email address.',
       submitError: 'Could not save automatically right now. Please retry or send directly via WhatsApp.',
       successTitle: 'Request Received!',
-      successBody: 'Your request has been logged—I’ll reach out personally within 6 business hours, or you can continue immediately on WhatsApp.',
+      successBody: 'Your request has been logged—our engineering team will reach out within 6 business hours, or you can continue immediately on WhatsApp.',
       whatsappDirect: 'Send Summary on WhatsApp',
       privacyNote: 'Privacy notice: Your contact details are used solely to coordinate your audit or workshop invite and are never shared with third parties.',
       close: 'Close',

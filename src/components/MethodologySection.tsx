@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Check, ShieldCheck, UserCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Layers, ShieldCheck } from 'lucide-react';
 import { ContentBundle, Lang } from '../data/content';
 import { ArchFrameCorners } from './ArchMotifs';
 
 interface MethodologySectionProps {
   t: ContentBundle;
   lang: Lang;
-  onBookDirect: () => void;
+  onOpenProjects: () => void;
 }
 
-export function MethodologySection({ t, lang, onBookDirect }: MethodologySectionProps) {
+export function MethodologySection({ t, lang, onOpenProjects }: MethodologySectionProps) {
   const [activeStageIdx, setActiveStageIdx] = useState(0);
   const currentStage = t.methodology.stages[activeStageIdx];
   const isRtl = lang === 'ar';
@@ -224,7 +224,7 @@ export function MethodologySection({ t, lang, onBookDirect }: MethodologySection
           </div>
         </div>
 
-        {/* Direct Founder & Systems Engineer Spotlight */}
+        {/* NDA Projects Portfolio Preview Band */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -236,29 +236,33 @@ export function MethodologySection({ t, lang, onBookDirect }: MethodologySection
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#E0BE6A] mb-2">
-                <UserCheck className="w-4 h-4" />
-                <span>{t.methodology.founder.kicker}</span>
+                <Layers className="w-4 h-4" />
+                <span>{t.methodology.projectsPreview.kicker}</span>
               </div>
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F6F1E7] ltr:leading-[1.2] rtl:leading-[1.55] mb-2.5">
-                {t.methodology.founder.title}
+                {t.methodology.projectsPreview.title}
               </h3>
               <p className="text-sm sm:text-base text-[#CFC6AE] leading-relaxed mb-3">
-                {t.methodology.founder.body}
+                {t.methodology.projectsPreview.body}
               </p>
               <span className="inline-block font-mono-tabular text-xs text-[#E0BE6A] border border-[#283A56] bg-[#15243B] px-3 py-1">
-                {t.methodology.founder.badge}
+                {t.methodology.projectsPreview.badge}
               </span>
             </div>
 
-            <motion.button
-              type="button"
-              onClick={onBookDirect}
+            <motion.a
+              href="/projects/"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenProjects();
+              }}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="w-full lg:w-auto min-h-[48px] px-7 py-3.5 bg-[#E0BE6A] text-[#0F1B2D] font-semibold text-sm sm:text-base hover:bg-[#ECD084] transition-colors shrink-0 cursor-pointer"
+              className="w-full lg:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#E0BE6A] text-[#0F1B2D] font-semibold text-sm sm:text-base hover:bg-[#ECD084] transition-colors shrink-0 cursor-pointer"
             >
-              {t.methodology.founder.cta}
-            </motion.button>
+              <span>{t.methodology.projectsPreview.cta}</span>
+              {isRtl ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+            </motion.a>
           </div>
         </motion.div>
 

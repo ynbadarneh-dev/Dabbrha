@@ -46,8 +46,19 @@ dabbrha هي وكالة تقنية متخصصة في قطاع الأعمال (B2
 ### هل تقدم dabbrha مبادرات تعليمية أو مجتمعية؟
 نعم، تدير dabbrha مساراً مجتمعياً غير ربحي لتأهيل الشباب والطلبة ورواد الأعمال عبر ورش عمل تطبيقية مجانية حول بناء الأنظمة وحلول الأتمتة العملية للشركات.
 
+## Production Projects & Regional Systems (https://dabbrha.agency/projects/)
+> Client company names are withheld under signed Non-Disclosure Agreements (NDAs). Architectures and verified outcomes are showcased at https://dabbrha.agency/projects/.
+
+1. **Multi-Vendor Online Auctions & E-Commerce Operations Platform (Jordan · NDA):** Dynamic bidding rules, real-time alerts, payment & delivery API integrations, PostgreSQL/Supabase, n8n/Make.com — scaled past 500 approved products.
+2. **AI Reception Assistant & Case Triage MVP for a Specialty Clinic (Amman, Jordan · NDA):** 24/7 Telegram/WhatsApp router directing messages across clinic FAQ RAG, live calendar booking, and RBAC-isolated staff escalation.
+3. **Food Import & Distribution Automation (FMCG · NDA):** Unified APIs, n8n/Make.com pipelines, backend-verified validation, and early inventory shortage alerts.
+4. **Order Lifecycle Automation & Executive BI Infrastructure (SMEs · NDA):** Stress-tested for 500+ concurrent transactions, -85% processing time, near-0% manual errors, Power BI executive dashboards, and RBAC/RLS security.
+5. **EdTech School Automation & Dual AI Follow-Up Agents (Tabuk, Saudi Arabia · NDA):** Integration bridge with the Saudi e-learning platform providing dedicated student chatbots and per-teacher AI follow-up agents.
+6. **Automated LLM Reliability & Calibration Auditing Framework (Independent Published Research):** Python auditing framework evaluating 6,980 simulation trials across Qwen2.5-3B-Instruct and Qwen2.5-7B-Instruct on Jordan quarterly unemployment data (2020–2021), published on Zenodo: https://zenodo.org/records/24899686.
+
 ## Direct Contact | التواصل المباشر
 - **Website:** https://dabbrha.agency/
+- **Projects Page:** https://dabbrha.agency/projects/
 - **Location:** Amman, Jordan (عمّان، الأردن)
 - **Phone / WhatsApp:** +962781390959 (00962781390959)
 - **Email:** info@dabbrha.agency
