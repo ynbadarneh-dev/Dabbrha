@@ -1,0 +1,8 @@
+{
+  "name": "دبّرها | Dabbarha",
+  "description": "100% custom business automation systems tailored to clinics, traders, real estate, and service companies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

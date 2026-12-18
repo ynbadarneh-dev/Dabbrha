@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --canvas: #F6F1E7;
+    --surface: #FFFDF8;
+    --surface-muted: #EFE7D4;
+    --ink: #0F1B2D;
+    --ink-muted: #4A5160;
+    --border-hairline: #D4C5A3;
+    --gold: #8A6518;
+    --gold-bright: #B8923F;
+    --navy-deep: #0F1B2D;
+    --navy-card: #15243B;
+    --navy-line: #283A56;
+    --gold-luminous: #E0BE6A;
+  }
+
+  .dark {
+    --canvas: #0A1320;
+    --surface: #101D30;
+    --surface-muted: #0D1829;
+    --ink: #F2ECE0;
+    --ink-muted: #B8B09C;
+    --border-hairline: #243652;
+    --gold: #E0BE6A;
+    --gold-bright: #E0BE6A;
+    --navy-deep: #0A1320;
+    --navy-card: #101D30;
+    --navy-line: #243652;
+    --gold-luminous: #E0BE6A;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    font-family: 'DM Sans', 'Tajawal', sans-serif;
+    background-color: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  [dir="rtl"] body {
+    font-family: 'Tajawal', 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cormorant Garamond', 'Amiri', serif;
+    text-wrap: balance;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] .font-display {
+    font-family: 'Amiri', 'Cormorant Garamond', serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Architectural subtle precision grid */
+.arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(184, 146, 63, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 146, 63, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(224, 190, 106, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(224, 190, 106, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom range slider styling matching Navy & Gold */
+input[type="range"].dab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--border-hairline);
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].dab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--gold-bright);
+  border: 2px solid var(--surface);
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].dab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].dab-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--gold-bright);
+  border: 2px solid var(--surface);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
