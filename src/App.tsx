@@ -41,12 +41,12 @@ export default function App() {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     const pageTitle =
       lang === 'ar'
-        ? 'دبّرها (Dabbrha) – أنظمة أتمتة مخصصة 100% للشركات'
-        : 'Dabbrha (دبّرها) – Custom Business Automation Systems';
+        ? 'dabbrha | هندسة الأنظمة التشغيلية المخصصة والأتمتة وتحليل البيانات في عمّان'
+        : 'dabbrha | Custom Operational Systems, AI Automation & Analytics in Jordan';
     const pageDesc =
       lang === 'ar'
-        ? 'أنظمة تشغيل وأتمتة مفصلة 100% لشركتك: ردود واتساب فورية، تنظيم المواعيد والمستودعات، وملخص أرباحك الصباحي الساعة 8:00.'
-        : '100% custom business automation systems tailored to your company—instant WhatsApp replies, organized bookings and stock, and daily 8:00 AM profit briefs.';
+        ? 'وكالة dabbrha تبني أنظمة تشغيلية مخصصة بالكامل (100% Custom) تجمع الأتمتة، ووكلاء الذكاء الاصطناعي، وتحليلات البيانات اللحظية للشركات والعيادات في الأردن لإيقاف الاستنزاف الصامت.'
+        : 'dabbrha engineers 100% custom-built operational systems combining workflow automation, AI agents, and real-time analytics for SMEs and clinics in Amman to stop silent revenue leakage.';
 
     document.title = pageTitle;
 

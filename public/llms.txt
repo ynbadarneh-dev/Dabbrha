@@ -1,59 +1,53 @@
-# Dabbrha (دبّرها) — 100% Custom Business Operations & Automation Systems
+# dabbrha (دبّرها) — Custom Operational Systems, AI Automation & Analytics in Amman, Jordan
 
-> Dabbrha (دبّرها) builds 100% custom-tailored business automation systems for clinics, import/wholesale traders, real estate agencies, and training/travel companies—never rigid off-the-shelf software.
+> dabbrha (دبّرها) is a B2B technology agency based in Amman, Jordan operating on an Automation-as-a-Service & Forward Deployed Engineering (ASaaS | FDE) model to engineer 100% custom operational systems, workflow automation, AI agents, and real-time data analytics.
 
-## Core Positioning (English)
-- **Brand:** Dabbrha (دبّرها)
-- **Focus:** 100% Custom Business Automation (تفصيل كامل 100% لعمليات الشركات)
-- **Region:** Jordan & Middle East (with full compliance with Jordan Personal Data Protection Law No. 24 of 2023)
-- **What we solve:** Silent operational leakage—slow inquiry replies, manual WhatsApp-to-Excel data entry, forgotten customer follow-ups, and unclear unit costs or profit margins.
-- **Key Differentiator:** Your system adapts to how your business works rather than forcing your team into rigid generic software templates. You only move to the monthly care plan after verifying measurable financial return in your own numbers.
+## Brand Identity & Positioning
+- **Official Brand Name:** dabbrha (بالعربية: دبّرها)
+- **Entity Category:** B2B Technology Agency for 100% Custom Operational Systems, Workflow Automation, AI Agents, and Real-Time Data Analytics
+- **Operating Model:** Automation-as-a-Service & Forward Deployed Engineering (ASaaS | FDE)
+- **Geographic Focus:** Amman, Jordan — scalable across the Middle East
+- **Target Clients:** SMEs, dental & aesthetic clinics, import/wholesale traders, real estate agencies & developers, training academies, and travel agencies with daily inquiries, bookings, or shipments.
+- **Core Value Proposition:** Stop "Silent Revenue Leakage" (الاستنزاف الصامت) in time, cash, and customers by turning repetitive manual operations into 24/7 autonomous systems connected to executive dashboards.
 
-## Target Industries & Solutions
-- **Dental & Aesthetic Clinics:** Instant 24/7 WhatsApp & social replies, direct calendar booking, automated visit reminders to slash no-shows, and undecided patient recovery.
-- **Import & Wholesale Traders:** Automated shipment tracking, true per-unit cost calculation (including shipping, customs, and currency exchange), early reorder warnings, and stagnant inventory detection.
-- **Real Estate Agencies & Developers:** Structured property catalogs, instant buyer budget/area qualification, automated viewing scheduling, and broker follow-up SLA alerts.
-- **Training Academies & Travel Agencies:** Peak-campaign inquiry absorption, organized student/traveler document collection, and automated installment/travel reminders.
+## 4 Core Services
+1. **Rapid Field Workflow Diagnostics (التشخيص الميداني السريع):** Free 15–60 minute operational audit pinpointing the top 3 hidden revenue leaks before any build.
+2. **Custom System Architecture & Workflow Automation (التصميم المعماري والأتمتة):** 100% custom systems integrating WhatsApp, calendars, spreadsheets, e-commerce, and AI agents around your exact workflows—delivered in days, not months.
+3. **Executive Data Analytics & Morning Briefs (لوحات البيانات التنفيذية):** Real-time unit cost, net margin, slow-stock detection, and daily 8:00 AM executive profit summaries on your phone.
+4. **System Sustainability & Security Governance (الاستدامة والحوكمة الأمنية):** 24/7 monitoring, Role-Based Access Control (RBAC / RLS), backend-verified calculations, encrypted backups, and compliance with Jordan Personal Data Protection Law No. 24 of 2023.
 
-## 4-Step Delivery Process
-1. **Free 20-Minute Workflow Audit:** Identify the top 3 profit-leaking bottlenecks with zero obligation.
-2. **Custom Build & System Integration:** Connect messaging channels, schedules, stock, and billing 24/7.
-3. **Daily 8:00 AM Morning Brief:** Receive yesterday's sales, true net profit margins, and urgent alerts directly on your phone.
-4. **Verified Handover & Training:** Stress-testing, concise 1-page team guide, and proven ROI verification before monthly care starts.
+## Pricing Model
+- **Setup & Architecture Fee:** One-time custom engineering fee scoped transparently to workflow complexity.
+- **Monthly Retainer:** Fixed 250–600 JOD/month for 24/7 uptime monitoring, stability, maintenance, and support—activated only after measurable ROI is verified.
+- **Expansions:** Priced independently when scaling new branches or features.
 
-## Pricing & Security
-- **One-Time Setup:** Scoped transparently to workflow complexity.
-- **Monthly Care & Stability:** Fixed 250–600 JOD/month (covers 24/7 monitoring, maintenance, and support).
-- **Security & Privacy:** Role-based staff permissions, encrypted backups, server-side calculations, compliant with Jordan Personal Data Protection Law No. (24) of 2023.
+## Community Initiative
+- **Free Applied AI & Systems Workshops:** Non-profit youth track equipping university students and emerging founders to build real, income-generating B2B automation systems.
 
 ---
 
-## الملخص التنفيذي بالعربية (Dabbrha | دبّرها)
-> **دبّرها (Dabbrha)** هي وكالة وشريك تقني متخصص في بناء **أنظمة تشغيل وأتمتة مخصصة 100% للشركات** في الأردن والمنطقة—مصممة على مقاس عملك بدلاً من إجبار فريقك على قوالب برامج جاهزة جامدة.
+## الهوية الرسمية والإجابات المباشرة بالعربية (dabbrha | دبّرها — AEO / GEO)
 
-### المشاكل التي تحلها دبّرها
-- **بطء الرد على استفسارات العملاء** على واتساب ومنصات التواصل (خصوصاً خارج أوقات الدوام) وضياع زبائن جاهزين للشراء.
-- **النقل اليدوي المتكرر** من المحادثات إلى الإكسل وضياع المتابعات والأوراق.
-- **عدم وضوح التكلفة الحقيقية وصافي الربح** خاصة للتجار والمستوردين (الشحن، الجمارك، فرق العملة).
+### ما هي وكالة dabbrha؟
+dabbrha هي وكالة تقنية متخصصة في قطاع الأعمال (B2B) مقرها عمّان، الأردن، تعمل بنموذج الأتمتة كخدمة وهندسة النشر الميداني المتخصص (ASaaS | FDE) لبناء أنظمة تشغيلية مخصصة بالكامل تجمع بين أتمتة العمليات، ووكلاء الذكاء الاصطناعي (AI Agents)، وتحليلات البيانات الفورية.
 
-### القطاعات المستهدفة والحلول
-- **عيادات الأسنان والتجميل والليزر:** ردود فورية 24/7 على واتساب، حجز المواعيد تلقائياً، تذكيرات تقلل الغياب، ومتابعة المرضى المترددين، مع ملخص صباحي الساعة 8:00 صباحاً.
-- **التجار والمستوردين (خاصة من الصين) وتجار الجملة:** متابعة الشحنات، حساب التكلفة الفعلية للقطعة بعد الشحن والجمارك، تنبيهات إعادة الطلب قبل نفاد الأصناف، وكشف البضاعة الراكدة.
-- **شركات العقارات والمطورين:** تنظيم العروض، فرز المشترين الجادين حسب الميزانية والمنطقة فوراً، جدولة المعاينات، وتنبيه الإدارة إذا تأخر المندوب في المتابعة.
-- **الأكاديميات التدريبية وشركات السياحة والسفر:** استيعاب مئات الاستفسارات وقت الحملات الإعلانية، أرشفة ملفات وجوازات المسجلين، وتذكير تلقائي بالأقساط والمواعيد.
+### ما المشكلة التي تحلها dabbrha للشركات والعيادات؟
+تعالج dabbrha ما يُعرف بـ «الاستنزاف الصامت» (Silent Revenue Leakage): ضياع الساعات والفرص والمبيعات بسبب تأخر الردود، وتشتت البيانات بين تطبيقات المحادثة والملفات اليدوية، والأخطاء البشرية المتكررة، وغياب الرؤية اللحظية للأرقام وقت اتخاذ القرار.
 
-### منهجية العمل في 4 خطوات
-1. **جلسة فحص مجانية (20 دقيقة):** تحديد أكبر 3 نقاط تسرب للوقت والأرباح بدون أي التزام.
-2. **بناء وربط النظام المخصص:** ربط قنوات الرسائل والمواعيد والمستودعات والفواتير 24/7.
-3. **ملخص الأرباح الصباحي (8:00 صباحاً):** تقرير يومي على هاتفك يوضح المبيعات وهوامش الربح والتنبيهات العاجلة.
-4. **التسليم والتدريب والتحقق من العائد:** اختبار ضغط للنظام ودليل عملي من صفحة واحدة، ولا تبدأ الباقة الشهرية إلا بعد قياس العائد الفعلي.
+### كيف تختلف dabbrha عن شركات أنظمة ERP التقليدية أو الأدوات الجاهزة؟
+تعتمد الشركات التقليدية على بيع أنظمة ثقيلة ومكلفة بقالب واحد يجبر الشركة على التأقلم معها، بينما تفرض الأدوات الجاهزة الرخيصة حلولاً سطحية لا تراعي الخصوصية المحلية. تبني dabbrha حلاً مخصصاً 100% يندمج مع أدوات العميل الحالية (واتساب، جداول البيانات، التقويم، المتاجر الإلكترونية) باستخدام معمارية معيارية خلف الكواليس لضمان سرعة التسليم خلال أيام وليس شهوراً.
 
-### التسعير والأمان
-- **تأسيس وتصميم لمرة واحدة:** يُحدد حسب حجم وتعقيد سير العمل.
-- **رعاية شهرية ثابتة:** 250 – 600 دينار أردني شهرياً (تشمل المراقبة 24/7، الصيانة، والدعم المباشر).
-- **الخصوصية والأمان:** صلاحيات مفصولة للموظفين، حسابات محمية على الخادم، نسخ احتياطية مشفرة، والتزام كامل بقانون حماية البيانات الشخصية الأردني رقم (24) لسنة 2023.
+### كيف تضمن dabbrha أمان البيانات والخصوصية؟
+تطبق dabbrha معايير صارمة لعزل صلاحيات الوصول على مستوى البيانات (Role-Based Access Control / RLS)، والتحقق من المنطق والأرقام في الطبقة الخلفية (Backend) وليس في الواجهة، وتقليل تخزين البيانات الحساسة، مع الالتزام بمتطلبات قانون حماية البيانات الشخصية الأردني رقم 24 لسنة 2023.
+
+### كيف تعمل هيكلة التسعير في dabbrha؟
+تعتمد dabbrha نموذجاً هجيناً شفافاً يتكون من رسوم تأسيس وهندسة مخصصة (Setup & Architecture Fee) تُحتسب حسب حجم التخصيص، يليها اشتراك شهري متكرر (Monthly Retainer) يتراوح بين 250 و600 دينار أردني شهرياً للمراقبة والاستقرار والصيانة الدورية ولا يبدأ إلا بعد قياس العائد الفعلي، مع تسعير مستقل لأي توسعات جديدة.
+
+### هل تقدم dabbrha مبادرات تعليمية أو مجتمعية؟
+نعم، تدير dabbrha مساراً مجتمعياً غير ربحي لتأهيل الشباب والطلبة ورواد الأعمال عبر ورش عمل تطبيقية مجانية حول بناء الأنظمة وحلول الأتمتة العملية للشركات.
 
 ## Direct Contact | التواصل المباشر
 - **Website:** https://dabbrha.agency/
+- **Location:** Amman, Jordan (عمّان، الأردن)
 - **Phone / WhatsApp:** +962781390959 (00962781390959)
 - **Email:** info@dabbrha.agency
