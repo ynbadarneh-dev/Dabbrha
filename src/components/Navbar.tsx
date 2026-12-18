@@ -1,10 +1,11 @@
 import { motion, useScroll, useSpring } from 'motion/react';
 import { Layers } from 'lucide-react';
-import { ContentBundle } from '../data/content';
+import { ContentBundle, Lang } from '../data/content';
 import { BrandArchMark } from './ArchMotifs';
 
 interface NavbarProps {
   t: ContentBundle;
+  lang: Lang;
   currentRoute: 'home' | 'projects';
   onNavigateHome: (sectionId?: string) => void;
   onNavigateProjects: () => void;
@@ -13,11 +14,15 @@ interface NavbarProps {
 
 export function Navbar({
   t,
+  lang,
   currentRoute,
   onNavigateHome,
   onNavigateProjects,
   onBookClick,
 }: NavbarProps) {
+  const prefix = lang === 'en' ? '/en' : '';
+  const homeHref = `${prefix}/`;
+  const projectsHref = `${prefix}/projects/`;
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -34,7 +39,7 @@ export function Navbar({
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <a
-          href="/"
+          href={homeHref}
           onClick={(e) => {
             e.preventDefault();
             onNavigateHome();
@@ -55,7 +60,7 @@ export function Navbar({
           {t.nav.map((item) => (
             <a
               key={item.id}
-              href={`/#${item.id}`}
+              href={`${homeHref}#${item.id}`}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateHome(item.id);
@@ -71,7 +76,7 @@ export function Navbar({
           ))}
 
           <a
-            href="/projects/"
+            href={projectsHref}
             onClick={(e) => {
               e.preventDefault();
               onNavigateProjects();
@@ -96,7 +101,7 @@ export function Navbar({
         {/* Zone 3: Mobile Projects Link + Primary Action */}
         <div className="flex items-center gap-2 shrink-0">
           <a
-            href="/projects/"
+            href={projectsHref}
             onClick={(e) => {
               e.preventDefault();
               onNavigateProjects();

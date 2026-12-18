@@ -62,8 +62,10 @@ export interface ContentBundle {
     headline: string;
     subheadline: string;
     primaryCta: string;
+    whatsappCta: string;
     primaryReassurance: string;
     secondaryCta: string;
+    quickStats: { value: string; label: string }[];
     notListTitle: string;
     notList: string[];
     simulatorHeader: string;
@@ -209,18 +211,24 @@ export const CONTENT: Record<Lang, ContentBundle> = {
     themeDark: 'ليلي',
     themeLight: 'نهاري',
     hero: {
-      kicker: 'أنظمة تشغيلية مخصصة، وكلاء ذكاء اصطناعي وأتمتة للشركات والعيادات في عمّان، الأردن',
+      kicker: 'عمّان، الأردن · أنظمة تشغيل ذكية للشركات والعيادات والتجار',
       headline: 'كم زبون طلع من عندك هالأسبوع لأنه ما لقى رد سريع؟',
       subheadline:
-        'ما بنبيعك برامج جاهزة أو أنظمة ERP معقدة تعقّد شغلك. نبني لك في عمّان نظاماً تشغيلياً مخصصاً 100% يجمع الأتمتة ووكلاء الذكاء الاصطناعي وتحليلات البيانات اللحظية—يرد على زبائنك فوراً، ينظّم مواعيدك وبضاعتك، ويعطيك صافي أرباحك كل صباح.',
-      primaryCta: 'احجز جلسة فحص مجانية لعملك',
-      secondaryCta: 'احسب خسارتك الشهرية الآن',
-      primaryReassurance: 'جلسة 20 دقيقة · بدون أي التزام مادي · تكتشف فيها وين بتضيع فلوسك',
+        'نبني لك نظاماً خاصاً على مقاس عملك يرد على رسائل زبائنك في ثوانٍ 24/7، يثبّت الحجوزات والطلبات تلقائياً، ويرسل لك ملخص أرباحك الصافية كل صباح على واتساب—بدون ما تغيّر طريقة شغلك.',
+      primaryCta: 'احجز فحصك المجاني الآن (20 دقيقة)',
+      whatsappCta: 'راسلنا واتساب مباشرة',
+      secondaryCta: 'احسب خسارتك الشهرية',
+      primaryReassurance: 'جلسة 20 دقيقة · بدون أي التزام مادي · نكشف فيها أول 3 نقاط تسرب بعملك',
+      quickStats: [
+        { value: '20 دقيقة', label: 'فحص مجاني بدون التزام' },
+        { value: '+500 معاملة', label: 'قدرة معالجة مختبرة' },
+        { value: '8:00 ص', label: 'ملخص أرباحك اليومي' },
+      ],
       notListTitle: 'ليش أصحاب الأعمال بيثقوا فينا؟',
       notList: [
-        'نظام مفصّل على طريقتك، ما بتضطر تغير شغلك عشان برنامج جاهز',
-        'مش مجرد دردشة آلية — ربط كامل بين المبيعات والمواعيد والمستودع',
-        'ما بتنتقل للاشتراك الشهري إلا بعد ما تشوف العائد الفعلي بأرقامك',
+        'رد تلقائي خلال ثوانٍ 24 ساعة — ولا عميل يضيع بالليل أو وقت الضغط',
+        'نظام مفصّل 100% على شغلك — بدون برامج جاهزة معقّدة أو قوالب جامدة',
+        'ما بتبدأ الاشتراك الشهري إلا بعد ما تشوف العائد الفعلي بأرقامك',
       ],
       simulatorHeader: 'شاهد كيف بيشتغل النظام لحاله',
       simulatorStatus: 'عرض تجريبي ببيانات افتراضية',
@@ -680,18 +688,24 @@ export const CONTENT: Record<Lang, ContentBundle> = {
     themeDark: 'Dark',
     themeLight: 'Light',
     hero: {
-      kicker: 'Custom Operational Systems, AI Agents & Automation in Amman, Jordan · ASaaS | FDE',
+      kicker: 'Amman, Jordan · Smart Business Operations & Automation',
       headline: 'How many ready customers walked away this week because nobody replied fast enough?',
       subheadline:
-        'We don’t sell rigid off-the-shelf software or bloated ERPs that force you to change how you work. From Amman, Jordan, we engineer 100% custom operational systems combining workflow automation, AI agents, and real-time executive analytics to stop silent revenue leakage 24/7.',
-      primaryCta: 'Book a Free 20-Min Business Audit',
-      secondaryCta: 'Calculate Your Monthly Loss',
-      primaryReassurance: '20-minute call · Zero obligation · See exactly where time and sales are leaking',
+        'We build a custom system around your workflow that answers inquiries in seconds 24/7, confirms bookings and orders automatically, and delivers your daily profit brief at 8:00 AM—without forcing your team to adapt.',
+      primaryCta: 'Book Free 20-Min Audit Now',
+      whatsappCta: 'Message on WhatsApp',
+      secondaryCta: 'Calculate Monthly Loss',
+      primaryReassurance: '20-minute call · Zero obligation · Pinpoint your top 3 profit leaks',
+      quickStats: [
+        { value: '20 Min', label: 'Free zero-obligation audit' },
+        { value: '500+ Tx', label: 'Stress-tested throughput' },
+        { value: '8:00 AM', label: 'Daily executive profit brief' },
+      ],
       notListTitle: 'Why business owners choose dabbrha:',
       notList: [
-        'Built around your workflow—no rigid templates forcing your team to adapt',
-        'More than simple chat replies—connects inquiries, schedules, and inventory end-to-end',
-        'You only move to a monthly plan after seeing measurable results in your own numbers',
+        'Instant 24/7 replies in seconds—zero leads slipping away overnight',
+        'Built 100% around your workflow—no rigid templates or bloated ERPs',
+        'Monthly plan starts only after you verify real return in your own numbers',
       ],
       simulatorHeader: 'See How Your System Works Automatically',
       simulatorStatus: 'Simulated Demo · Sample Data',

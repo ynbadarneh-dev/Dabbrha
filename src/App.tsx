@@ -18,29 +18,36 @@ type AppRoute = 'home' | 'projects';
 
 function resolveRoute(pathname: string): AppRoute {
   const normalized = pathname.replace(/\/+$/, '').toLowerCase();
-  return normalized === '/projects' || normalized === '/ar/projects' ? 'projects' : 'home';
+  return normalized === '/projects' ||
+    normalized === '/en/projects' ||
+    normalized === '/ar/projects'
+    ? 'projects'
+    : 'home';
 }
 
 function resolveInitialLang(pathname: string, search: string): Lang {
   const normalized = pathname.replace(/\/+$/, '').toLowerCase();
+  if (normalized === '/en' || normalized.startsWith('/en/')) {
+    return 'en';
+  }
   if (normalized === '/ar' || normalized.startsWith('/ar/')) {
     return 'ar';
   }
   const params = new URLSearchParams(search);
   const queryLang = params.get('lang');
-  if (queryLang === 'ar' || queryLang === 'en') {
+  if (queryLang === 'en' || queryLang === 'ar') {
     return queryLang;
   }
   try {
     const saved = localStorage.getItem('dab_lang_v2');
-    return saved === 'ar' ? 'ar' : 'en';
+    return saved === 'en' ? 'en' : 'ar';
   } catch {
-    return 'en';
+    return 'ar';
   }
 }
 
 function buildPath(route: AppRoute, lang: Lang, sectionId?: string): string {
-  const prefix = lang === 'ar' ? '/ar' : '';
+  const prefix = lang === 'en' ? '/en' : '';
   const base = route === 'projects' ? `${prefix}/projects/` : `${prefix}/`;
   return sectionId && route === 'home' ? `${base}#${sectionId}` : base;
 }
@@ -72,7 +79,9 @@ export default function App() {
       const nextRoute = resolveRoute(window.location.pathname);
       setRoute(nextRoute);
       const normalized = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-      if (normalized === '/ar' || normalized.startsWith('/ar/')) {
+      if (normalized === '/en' || normalized.startsWith('/en/')) {
+        setLang('en');
+      } else {
         setLang('ar');
       }
     };
@@ -213,6 +222,7 @@ export default function App() {
       <div className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] selection:bg-[var(--gold-bright)]/30">
         <Navbar
           t={t}
+          lang={lang}
           currentRoute={route}
           onNavigateHome={navigateHome}
           onNavigateProjects={navigateProjects}

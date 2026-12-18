@@ -29,8 +29,8 @@ function replaceMetaAndLinks(
     title: string;
     desc: string;
     canonicalUrl: string;
-    enUrl: string;
     arUrl: string;
+    enUrl: string;
     ogLocale: string;
     ogLocaleAlt: string;
     schema?: unknown;
@@ -52,16 +52,16 @@ function replaceMetaAndLinks(
     `<link rel="canonical" href="${opts.canonicalUrl}" />`
   );
   out = out.replace(
-    /<link rel="alternate" hreflang="en" href="[^"]*" \/>/,
-    `<link rel="alternate" hreflang="en" href="${opts.enUrl}" />`
-  );
-  out = out.replace(
     /<link rel="alternate" hreflang="ar" href="[^"]*" \/>/,
     `<link rel="alternate" hreflang="ar" href="${opts.arUrl}" />`
   );
   out = out.replace(
+    /<link rel="alternate" hreflang="en" href="[^"]*" \/>/,
+    `<link rel="alternate" hreflang="en" href="${opts.enUrl}" />`
+  );
+  out = out.replace(
     /<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/,
-    `<link rel="alternate" hreflang="x-default" href="${opts.enUrl}" />`
+    `<link rel="alternate" hreflang="x-default" href="${opts.arUrl}" />`
   );
   out = out.replace(
     /<meta property="og:url" content="[\s\S]*?" \/>/,
@@ -210,12 +210,23 @@ function buildProjectsSchema(url: string, title: string, desc: string, lang: 'en
 
 function buildProjectsStaticBody(desc: string): string {
   return `<div id="root">
-      <main lang="en">
+      <main lang="ar" dir="rtl">
         <header>
-          <h1>Our Projects | dabbrha (دبّرها) — NDA-Protected Operational Systems Across Jordan &amp; Saudi Arabia</h1>
+          <h1>مشاريعنا | dabbrha (دبّرها) — أنظمة تشغيلية وأتمتة محمية بـ NDA في الأردن والسعودية</h1>
           <p>${escapeHtml(desc)}</p>
         </header>
         <section>
+          <h2>مشاريعنا والأنظمة الهندسية (NDA)</h2>
+          <ol>
+            <li><strong>منصة مزادات إلكترونية متعددة التجار:</strong> أتمتة المزادات والدفع والتوصيل لأكثر من 500 منتج (Supabase / PostgreSQL و n8n / Make.com).</li>
+            <li><strong>مساعد استقبال ذكي لعيادة تخصصية في عمّان (MVP):</strong> توجيه رسائل المرضى 24/7 عبر 3 مسارات (معرفة، حجز تقويم، تصعيد بصلاحيات RBAC).</li>
+            <li><strong>نظام أتمتة استيراد وتوزيع المواد الغذائية (FMCG):</strong> توحيد APIs والتحقق الخلفي وتنبيهات النواقص.</li>
+            <li><strong>أتمتة دورة الطلبات ولوحة قيادة تنفيذية (SMEs):</strong> اجتياز 500+ معاملة متزامنة، تقليص الزمن 85%، وخفض الأخطاء لقرابة 0%.</li>
+            <li><strong>نظام أتمتة تعليمي ووكلاء ذكاء اصطناعي (تبوك، السعودية):</strong> ربط بمنصة التعليم السعودية مع شات بوت للطلاب ووكيل AI لكل معلم.</li>
+            <li><strong>بحث مستقل لتدقيق موثوقية نماذج AI:</strong> تقييم 6,980 تجربة محاكاة لنماذج Qwen2.5 على بيانات البطالة الأردنية (<a href="https://zenodo.org/records/24899686">Zenodo</a>).</li>
+          </ol>
+        </section>
+        <section lang="en" dir="ltr">
           <h2>Selected Systems (NDA Protected)</h2>
           <ol>
             <li><strong>Multi-Vendor Online Auctions Platform (Jordan · NDA):</strong> Automated bidding, payments, and delivery across 500+ products using PostgreSQL/Supabase and n8n/Make.com.</li>
@@ -224,17 +235,6 @@ function buildProjectsStaticBody(desc: string): string {
             <li><strong>SME Order Automation &amp; Executive BI (NDA):</strong> Stress-tested for 500+ concurrent transactions, -85% processing time, near-0% errors, RBAC/RLS &amp; Power BI.</li>
             <li><strong>EdTech Automation &amp; AI Agents (Tabuk, Saudi Arabia · NDA):</strong> Saudi e-learning platform integration with student bots and per-teacher AI follow-up agents.</li>
             <li><strong>Independent Applied AI Reliability Research (Zenodo):</strong> 6,980-trial Python audit on Qwen2.5-3B &amp; 7B (<a href="https://zenodo.org/records/24899686">https://zenodo.org/records/24899686</a>).</li>
-          </ol>
-        </section>
-        <section lang="ar" dir="rtl">
-          <h2>مشاريعنا والأنظمة الهندسية — dabbrha (محمية بـ NDA)</h2>
-          <ol>
-            <li><strong>منصة مزادات إلكترونية متعددة التجار:</strong> أتمتة المزادات والدفع والتوصيل لأكثر من 500 منتج (Supabase / PostgreSQL و n8n / Make.com).</li>
-            <li><strong>مساعد استقبال ذكي لعيادة تخصصية في عمّان (MVP):</strong> توجيه رسائل المرضى 24/7 عبر 3 مسارات (معرفة، حجز تقويم، تصعيد بصلاحيات RBAC).</li>
-            <li><strong>نظام أتمتة استيراد وتوزيع المواد الغذائية (FMCG):</strong> توحيد APIs والتحقق الخلفي وتنبيهات النواقص.</li>
-            <li><strong>أتمتة دورة الطلبات ولوحة قيادة تنفيذية (SMEs):</strong> اجتياز 500+ معاملة متزامنة، تقليص الزمن 85%، وخفض الأخطاء لقرابة 0%.</li>
-            <li><strong>نظام أتمتة تعليمي ووكلاء ذكاء اصطناعي (تبوك، السعودية):</strong> ربط بمنصة التعليم السعودية مع شات بوت للطلاب ووكيل AI لكل معلم.</li>
-            <li><strong>بحث مستقل لتدقيق موثوقية نماذج AI:</strong> تقييم 6,980 تجربة محاكاة لنماذج Qwen2.5 على بيانات البطالة الأردنية (<a href="https://zenodo.org/records/24899686">Zenodo</a>).</li>
           </ol>
         </section>
       </main>
@@ -290,7 +290,7 @@ export default defineConfig(() => {
           return updated;
         },
       },
-      // Generates dedicated static HTML entrypoints for /projects/, /ar/, and /ar/projects/ with HTTP 200 SEO & Schema.
+      // Generates dedicated static HTML entrypoints for /projects/, /en/, and /en/projects/ (with Arabic default at /).
       {
         name: 'generate-static-routes-html',
         apply: 'build',
@@ -305,82 +305,82 @@ export default defineConfig(() => {
           }
           const baseHtml = fs.readFileSync(builtIndex, 'utf-8');
 
-          const projectsEnTitle =
-            'Our Projects | dabbrha — Custom Operational Systems & AI Automation (NDA)';
-          const projectsEnDesc =
-            'Explore 6 production operational architectures engineered by dabbrha across Jordan and Saudi Arabia: multi-vendor auctions, clinic AI triage in Amman, FMCG imports, SME BI, Tabuk EdTech, and published AI reliability research.';
+          const arProjectsTitle =
+            'مشاريعنا | dabbrha — أنظمة تشغيلية وأتمتة ووكلاء ذكاء اصطناعي (NDA)';
+          const arProjectsDesc =
+            'استعرض 6 مشاريع وبنى تحتية حقيقية هندستها dabbrha في الأردن والسعودية: منصات مزادات، وكلاء ذكاء اصطناعي للعيادات والتعليم في تبوك، وأتمتة الاستيراد والتشغيل.';
           const projectsDir = path.join(distDir, 'projects');
           fs.mkdirSync(projectsDir, {recursive: true});
           fs.writeFileSync(
             path.join(projectsDir, 'index.html'),
             replaceMetaAndLinks(baseHtml, {
-              langAttr: 'en',
-              dirAttr: 'ltr',
-              title: projectsEnTitle,
-              desc: projectsEnDesc,
-              canonicalUrl: 'https://dabbrha.agency/projects/',
-              enUrl: 'https://dabbrha.agency/projects/',
-              arUrl: 'https://dabbrha.agency/ar/projects/',
-              ogLocale: 'en_US',
-              ogLocaleAlt: 'ar_JO',
-              schema: buildProjectsSchema(
-                'https://dabbrha.agency/projects/',
-                projectsEnTitle,
-                projectsEnDesc,
-                'en'
-              ),
-              staticBody: buildProjectsStaticBody(projectsEnDesc),
-            }),
-            'utf-8'
-          );
-
-          const arHomeTitle =
-            'dabbrha | هندسة الأنظمة التشغيلية المخصصة والأتمتة وتحليل البيانات في عمّان';
-          const arHomeDesc =
-            'وكالة dabbrha تبني أنظمة تشغيلية مخصصة بالكامل (100% Custom) تجمع الأتمتة، ووكلاء الذكاء الاصطناعي، وتحليلات البيانات اللحظية للشركات والعيادات في الأردن لإيقاف الاستنزاف الصامت.';
-          const arDir = path.join(distDir, 'ar');
-          fs.mkdirSync(arDir, {recursive: true});
-          fs.writeFileSync(
-            path.join(arDir, 'index.html'),
-            replaceMetaAndLinks(baseHtml, {
-              langAttr: 'ar',
-              dirAttr: 'rtl',
-              title: arHomeTitle,
-              desc: arHomeDesc,
-              canonicalUrl: 'https://dabbrha.agency/ar/',
-              enUrl: 'https://dabbrha.agency/',
-              arUrl: 'https://dabbrha.agency/ar/',
-              ogLocale: 'ar_JO',
-              ogLocaleAlt: 'en_US',
-            }),
-            'utf-8'
-          );
-
-          const arProjectsTitle =
-            'مشاريعنا | dabbrha — أنظمة تشغيلية وأتمتة ووكلاء ذكاء اصطناعي (NDA)';
-          const arProjectsDesc =
-            'استعرض 6 مشاريع وبنى تحتية حقيقية هندستها dabbrha في الأردن والسعودية: منصات مزادات، وكلاء ذكاء اصطناعي للعيادات والتعليم في تبوك، وأتمتة الاستيراد والتشغيل.';
-          const arProjectsDir = path.join(arDir, 'projects');
-          fs.mkdirSync(arProjectsDir, {recursive: true});
-          fs.writeFileSync(
-            path.join(arProjectsDir, 'index.html'),
-            replaceMetaAndLinks(baseHtml, {
               langAttr: 'ar',
               dirAttr: 'rtl',
               title: arProjectsTitle,
               desc: arProjectsDesc,
-              canonicalUrl: 'https://dabbrha.agency/ar/projects/',
-              enUrl: 'https://dabbrha.agency/projects/',
-              arUrl: 'https://dabbrha.agency/ar/projects/',
+              canonicalUrl: 'https://dabbrha.agency/projects/',
+              arUrl: 'https://dabbrha.agency/projects/',
+              enUrl: 'https://dabbrha.agency/en/projects/',
               ogLocale: 'ar_JO',
               ogLocaleAlt: 'en_US',
               schema: buildProjectsSchema(
-                'https://dabbrha.agency/ar/projects/',
+                'https://dabbrha.agency/projects/',
                 arProjectsTitle,
                 arProjectsDesc,
                 'ar'
               ),
               staticBody: buildProjectsStaticBody(arProjectsDesc),
+            }),
+            'utf-8'
+          );
+
+          const enHomeTitle =
+            'dabbrha | Custom Operational Systems, AI Automation & Analytics in Jordan';
+          const enHomeDesc =
+            'dabbrha engineers 100% custom-built operational systems combining workflow automation, AI agents, and real-time analytics for SMEs and clinics in Amman to stop silent revenue leakage.';
+          const enDir = path.join(distDir, 'en');
+          fs.mkdirSync(enDir, {recursive: true});
+          fs.writeFileSync(
+            path.join(enDir, 'index.html'),
+            replaceMetaAndLinks(baseHtml, {
+              langAttr: 'en',
+              dirAttr: 'ltr',
+              title: enHomeTitle,
+              desc: enHomeDesc,
+              canonicalUrl: 'https://dabbrha.agency/en/',
+              arUrl: 'https://dabbrha.agency/',
+              enUrl: 'https://dabbrha.agency/en/',
+              ogLocale: 'en_US',
+              ogLocaleAlt: 'ar_JO',
+            }),
+            'utf-8'
+          );
+
+          const enProjectsTitle =
+            'Our Projects | dabbrha — Custom Operational Systems & AI Automation (NDA)';
+          const enProjectsDesc =
+            'Explore 6 production operational architectures engineered by dabbrha across Jordan and Saudi Arabia: multi-vendor auctions, clinic AI triage in Amman, FMCG imports, SME BI, Tabuk EdTech, and published AI reliability research.';
+          const enProjectsDir = path.join(enDir, 'projects');
+          fs.mkdirSync(enProjectsDir, {recursive: true});
+          fs.writeFileSync(
+            path.join(enProjectsDir, 'index.html'),
+            replaceMetaAndLinks(baseHtml, {
+              langAttr: 'en',
+              dirAttr: 'ltr',
+              title: enProjectsTitle,
+              desc: enProjectsDesc,
+              canonicalUrl: 'https://dabbrha.agency/en/projects/',
+              arUrl: 'https://dabbrha.agency/projects/',
+              enUrl: 'https://dabbrha.agency/en/projects/',
+              ogLocale: 'en_US',
+              ogLocaleAlt: 'ar_JO',
+              schema: buildProjectsSchema(
+                'https://dabbrha.agency/en/projects/',
+                enProjectsTitle,
+                enProjectsDesc,
+                'en'
+              ),
+              staticBody: buildProjectsStaticBody(enProjectsDesc),
             }),
             'utf-8'
           );

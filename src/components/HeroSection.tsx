@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowDownLeft, ArrowDownRight, Check, Globe, Moon, Play, ShieldCheck, Sun } from 'lucide-react';
-import { ContentBundle, Lang } from '../data/content';
+import { ArrowDownLeft, ArrowDownRight, Check, Globe, MessageCircle, Moon, Play, ShieldCheck, Sun } from 'lucide-react';
+import { CONTACT_INFO, ContentBundle, Lang } from '../data/content';
 import { ArchFrameCorners, HeroArchBackdrop } from './ArchMotifs';
 
 interface HeroSectionProps {
@@ -99,33 +99,43 @@ export function HeroSection({
                 {t.hero.subheadline}
               </p>
 
-              {/* Single Dominant CTA + Risk Reversal + Quiet Anchor */}
+              {/* Direct-Response CTAs: Primary Audit + Direct WhatsApp + Calculator Anchor */}
               <div className="space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
                   <motion.button
                     type="button"
                     onClick={onBookClick}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.16 }}
-                    className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 text-sm sm:text-base font-semibold bg-[#0F1B2D] text-[#F6F1E7] dark:bg-[#E0BE6A] dark:text-[#0F1B2D] hover:bg-[#1B2E4B] dark:hover:bg-[#E9CC82] transition-colors duration-200 whitespace-nowrap cursor-pointer shadow-sm"
+                    className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 text-sm sm:text-base font-semibold bg-[#0F1B2D] text-[#F6F1E7] dark:bg-[#E0BE6A] dark:text-[#0F1B2D] hover:bg-[#1B2E4B] dark:hover:bg-[#E9CC82] transition-colors duration-200 whitespace-nowrap cursor-pointer shadow-sm"
                   >
                     {t.hero.primaryCta}
                   </motion.button>
 
                   <motion.a
-                    href="#leakage"
+                    href={`https://wa.me/${CONTACT_INFO.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm sm:text-base font-medium border border-[var(--border-hairline)] text-[var(--ink)] hover:border-[var(--gold-bright)] transition-colors duration-200 whitespace-nowrap"
+                    className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm sm:text-base font-semibold border border-[var(--gold-bright)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--gold-bright)]/10 transition-colors duration-200 whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[var(--gold)]" />
+                    <span>{t.hero.whatsappCta}</span>
+                  </motion.a>
+
+                  <a
+                    href="#leakage"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-2 py-2 text-xs sm:text-sm font-semibold text-[var(--gold)] hover:underline whitespace-nowrap"
                   >
                     <span>{t.hero.secondaryCta}</span>
                     {isRtl ? (
-                      <ArrowDownLeft className="w-4 h-4 text-[var(--gold)]" />
+                      <ArrowDownLeft className="w-4 h-4" />
                     ) : (
-                      <ArrowDownRight className="w-4 h-4 text-[var(--gold)]" />
+                      <ArrowDownRight className="w-4 h-4" />
                     )}
-                  </motion.a>
+                  </a>
                 </div>
 
                 {/* Risk-Reversal Reassurance */}
@@ -133,6 +143,23 @@ export function HeroSection({
                   <ShieldCheck className="w-4 h-4 text-[var(--gold)] shrink-0" />
                   <span>{t.hero.primaryReassurance}</span>
                 </p>
+
+                {/* Direct-Response Quick Facts Strip */}
+                <div className="grid grid-cols-3 gap-2.5 pt-3">
+                  {t.hero.quickStats.map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="p-2.5 sm:p-3 bg-[var(--surface)]/80 border border-[var(--border-hairline)]"
+                    >
+                      <div className="font-mono-tabular text-sm sm:text-base font-bold text-[var(--gold)]">
+                        {stat.value}
+                      </div>
+                      <div className="text-[11px] sm:text-xs text-[var(--ink-muted)] leading-snug mt-0.5">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
