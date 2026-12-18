@@ -1,3 +1,5 @@
+import faqData from './faq.json';
+
 export type Lang = 'ar' | 'en';
 export type SectorId = 'clinics' | 'trade' | 'realestate' | 'academies';
 export type LeakagePillarId = 'manual' | 'leads' | 'scattered' | 'rigid';
@@ -630,32 +632,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       kicker: 'إجابات مباشرة',
       title: 'أسئلة شائعة حول وكالة dabbrha والأنظمة التشغيلية المخصصة',
       subtitle: 'إجابات واضحة ومباشرة حول نموذج عملنا في عمّان، الأردن (ASaaS | FDE) وكيف نوقف الاستنزاف الصامت.',
-      items: [
-        {
-          q: 'ما هي وكالة dabbrha؟',
-          a: 'dabbrha هي وكالة تقنية متخصصة في قطاع الأعمال (B2B) مقرها عمّان، الأردن، تعمل بنموذج الأتمتة كخدمة وهندسة النشر الميداني المتخصص (ASaaS | FDE) لبناء أنظمة تشغيلية مخصصة بالكامل تجمع بين أتمتة العمليات، ووكلاء الذكاء الاصطناعي، وتحليلات البيانات الفورية.',
-        },
-        {
-          q: 'ما المشكلة التي تحلها dabbrha للشركات والعيادات؟',
-          a: 'تعالج dabbrha ما يُعرف بـ «الاستنزاف الصامت» (Silent Revenue Leakage): ضياع الساعات والفرص والمبيعات بسبب تأخر الردود، وتشتت البيانات بين تطبيقات المحادثة والملفات اليدوية، والأخطاء البشرية المتكررة، وغياب الرؤية اللحظية للأرقام وقت اتخاذ القرار.',
-        },
-        {
-          q: 'كيف تختلف dabbrha عن شركات أنظمة ERP التقليدية أو الأدوات الجاهزة؟',
-          a: 'تعتمد الشركات التقليدية على بيع أنظمة ثقيلة ومكلفة بقالب واحد يجبر الشركة على التأقلم معها، بينما تفرض الأدوات الجاهزة الرخيصة حلولاً سطحية لا تراعي الخصوصية المحلية. تبني dabbrha حلاً مخصصاً 100% يندمج مع أدوات العميل الحالية (واتساب، جداول البيانات، التقويم، المتاجر الإلكترونية) باستخدام معمارية معيارية خلف الكواليس لضمان سرعة التسليم خلال أيام وليس شهوراً.',
-        },
-        {
-          q: 'كيف تضمن dabbrha أمان البيانات والخصوصية؟',
-          a: 'تطبق dabbrha معايير صارمة لعزل صلاحيات الوصول على مستوى البيانات (Role-Based Access Control / RLS)، والتحقق من المنطق والأرقام في الطبقة الخلفية (Backend) وليس في الواجهة، وتقليل تخزين البيانات الحساسة، بما ينسجم مع مبادئ حماية البيانات الشخصية في الأردن (قانون رقم 24 لسنة 2023).',
-        },
-        {
-          q: 'كيف تعمل هيكلة التسعير في dabbrha؟',
-          a: 'تعتمد dabbrha نموذجاً هجيناً شفافاً يتكون من رسوم تأسيس وهندسة مخصصة (Setup & Architecture Fee) تُحتسب حسب حجم التخصيص، يليها اشتراك شهري متكرر (Monthly Retainer) يتراوح بين 250 و600 دينار أردني شهرياً للمراقبة والاستقرار والصيانة الدورية ولا يبدأ إلا بعد قياس العائد الفعلي، مع تسعير مستقل لأي توسعات جديدة. كما يمكنك التواصل فوراً عبر واتساب على +962 78 139 0959 أو info@dabbrha.agency.',
-        },
-        {
-          q: 'هل تقدم dabbrha مبادرات تعليمية أو مجتمعية؟',
-          a: 'نعم، تدير dabbrha مساراً مجتمعياً غير ربحي لتأهيل الشباب والطلبة ورواد الأعمال عبر ورش عمل تطبيقية مجانية حول بناء الأنظمة وحلول الأتمتة العملية للشركات.',
-        },
-      ],
+      items: faqData.ar,
     },
     footer: {
       brandLine: 'دبّرها · dabbrha',
@@ -1125,32 +1102,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       kicker: 'Direct Answers',
       title: 'Frequently Asked Questions About dabbrha (ASaaS | FDE)',
       subtitle: 'Clear, direct answers on how dabbrha engineers custom operational systems, AI agents, and analytics in Amman, Jordan.',
-      items: [
-        {
-          q: 'What is dabbrha?',
-          a: 'dabbrha is a B2B technology agency based in Amman, Jordan operating on an Automation-as-a-Service & Forward Deployed Engineering (ASaaS | FDE) model to build 100% custom operational systems combining workflow automation, AI agents, and real-time data analytics.',
-        },
-        {
-          q: 'What problem does dabbrha solve for SMEs and clinics?',
-          a: 'dabbrha eliminates "Silent Revenue Leakage": lost hours, missed leads, and dropped sales caused by slow inquiry replies, fragmented data across WhatsApp and manual spreadsheets, repetitive human errors, and lack of real-time visibility into profit margins.',
-        },
-        {
-          q: 'How is dabbrha different from traditional ERP vendors or off-the-shelf tools?',
-          a: 'Traditional vendors sell heavy, rigid one-size-fits-all ERPs that force teams to adapt, while cheap generic tools ignore local workflows. dabbrha builds a 100% custom solution that integrates directly with your existing tools (WhatsApp, spreadsheets, calendars, e-commerce) using modular backend architecture for rapid delivery in days—not months.',
-        },
-        {
-          q: 'How does dabbrha guarantee data security and privacy?',
-          a: 'dabbrha enforces strict Role-Based Access Control (RBAC / RLS), backend-verified calculations and business logic rather than client-side checks, minimal sensitive data storage, and encrypted backups aligned with Jordan Personal Data Protection Law No. (24) of 2023 principles.',
-        },
-        {
-          q: 'How does dabbrha pricing work?',
-          a: 'dabbrha uses a transparent hybrid model: a one-time Setup & Architecture Fee scoped to your workflow customization, followed by a fixed Monthly Retainer (250–600 JOD/month) for 24/7 monitoring, stability, and ongoing maintenance—activated only after measurable ROI is verified. Contact us at +962 78 139 0959 or info@dabbrha.agency.',
-        },
-        {
-          q: 'Does dabbrha offer community or educational initiatives?',
-          a: 'Yes. dabbrha runs a non-profit community track empowering youth, university students, and emerging founders through 100% free hands-on workshops on building real, income-generating business automation systems.',
-        },
-      ],
+      items: faqData.en,
     },
     footer: {
       brandLine: 'dabbrha · دبّرها',
