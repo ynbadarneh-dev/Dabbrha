@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { CONTENT, Lang, SectorId } from './data/content';
 import { Navbar } from './components/Navbar';
@@ -8,27 +8,48 @@ import { SectorsSection } from './components/SectorsSection';
 import { MethodologySection } from './components/MethodologySection';
 import { FAQSection } from './components/FAQSection';
 import { InitiativeSection } from './components/InitiativeSection';
-import { ProjectsPage } from './components/ProjectsPage';
 import { BookingModal, BookingMode } from './components/BookingModal';
+
+const ProjectsPage = lazy(() =>
+  import('./components/ProjectsPage').then((m) => ({ default: m.ProjectsPage }))
+);
 
 type AppRoute = 'home' | 'projects';
 
 function resolveRoute(pathname: string): AppRoute {
   const normalized = pathname.replace(/\/+$/, '').toLowerCase();
-  return normalized === '/projects' ? 'projects' : 'home';
+  return normalized === '/projects' || normalized === '/ar/projects' ? 'projects' : 'home';
+}
+
+function resolveInitialLang(pathname: string, search: string): Lang {
+  const normalized = pathname.replace(/\/+$/, '').toLowerCase();
+  if (normalized === '/ar' || normalized.startsWith('/ar/')) {
+    return 'ar';
+  }
+  const params = new URLSearchParams(search);
+  const queryLang = params.get('lang');
+  if (queryLang === 'ar' || queryLang === 'en') {
+    return queryLang;
+  }
+  try {
+    const saved = localStorage.getItem('dab_lang_v2');
+    return saved === 'ar' ? 'ar' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+function buildPath(route: AppRoute, lang: Lang, sectionId?: string): string {
+  const prefix = lang === 'ar' ? '/ar' : '';
+  const base = route === 'projects' ? `${prefix}/projects/` : `${prefix}/`;
+  return sectionId && route === 'home' ? `${base}#${sectionId}` : base;
 }
 
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() => resolveRoute(window.location.pathname));
-
-  const [lang, setLang] = useState<Lang>(() => {
-    try {
-      const saved = localStorage.getItem('dab_lang_v2');
-      return saved === 'ar' ? 'ar' : 'en';
-    } catch {
-      return 'en';
-    }
-  });
+  const [lang, setLang] = useState<Lang>(() =>
+    resolveInitialLang(window.location.pathname, window.location.search)
+  );
 
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
@@ -48,41 +69,59 @@ export default function App() {
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(resolveRoute(window.location.pathname));
+      const nextRoute = resolveRoute(window.location.pathname);
+      setRoute(nextRoute);
+      const normalized = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      if (normalized === '/ar' || normalized.startsWith('/ar/')) {
+        setLang('ar');
+      }
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigateHome = useCallback((sectionId?: string) => {
-    const targetUrl = sectionId ? `/#${sectionId}` : '/';
-    if (resolveRoute(window.location.pathname) !== 'home') {
-      window.history.pushState({}, '', targetUrl);
-      setRoute('home');
+  const toggleLang = useCallback(() => {
+    setLang((prev) => {
+      const next: Lang = prev === 'ar' ? 'en' : 'ar';
+      const nextUrl = buildPath(route, next);
+      window.history.replaceState({}, '', nextUrl);
+      return next;
+    });
+  }, [route]);
+
+  const navigateHome = useCallback(
+    (sectionId?: string) => {
+      const targetUrl = buildPath('home', lang, sectionId);
+      if (resolveRoute(window.location.pathname) !== 'home') {
+        window.history.pushState({}, '', targetUrl);
+        setRoute('home');
+        if (sectionId) {
+          window.setTimeout(() => {
+            document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+          }, 180);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+
       if (sectionId) {
-        window.setTimeout(() => {
-          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-        }, 180);
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      return;
-    }
-
-    if (sectionId) {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, []);
+    },
+    [lang]
+  );
 
   const navigateProjects = useCallback(() => {
+    const targetUrl = buildPath('projects', lang);
     if (resolveRoute(window.location.pathname) !== 'projects') {
-      window.history.pushState({}, '', '/projects/');
+      window.history.pushState({}, '', targetUrl);
       setRoute('projects');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [lang]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -101,17 +140,14 @@ export default function App() {
       route === 'projects'
         ? lang === 'ar'
           ? 'استعرض 6 مشاريع وبنى تحتية حقيقية هندستها dabbrha في الأردن والسعودية: منصات مزادات، وكلاء ذكاء اصطناعي للعيادات والتعليم في تبوك، وأتمتة الاستيراد والتشغيل.'
-          : 'Explore 6 production operational architectures engineered by dabbrha across Jordan and Saudi Arabia: multi-vendor auctions, clinic AI triage, FMCG imports, SME BI, Tabuk EdTech, and published AI reliability research.'
+          : 'Explore 6 production operational architectures engineered by dabbrha across Jordan and Saudi Arabia: multi-vendor auctions, clinic AI triage in Amman, FMCG imports, SME BI, Tabuk EdTech, and published AI reliability research.'
         : lang === 'ar'
         ? 'وكالة dabbrha تبني أنظمة تشغيلية مخصصة بالكامل (100% Custom) تجمع الأتمتة، ووكلاء الذكاء الاصطناعي، وتحليلات البيانات اللحظية للشركات والعيادات في الأردن لإيقاف الاستنزاف الصامت.'
         : 'dabbrha engineers 100% custom-built operational systems combining workflow automation, AI agents, and real-time analytics for SMEs and clinics in Amman to stop silent revenue leakage.';
 
     document.title = pageTitle;
 
-    const canonicalUrl =
-      route === 'projects'
-        ? `${window.location.origin}/projects/`
-        : `${window.location.origin}/`;
+    const canonicalUrl = `${window.location.origin}${buildPath(route, lang)}`;
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {
@@ -192,15 +228,23 @@ export default function App() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22 }}
             >
-              <ProjectsPage
-                t={t}
-                lang={lang}
-                isDark={isDark}
-                onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
-                onToggleTheme={() => setIsDark((prev) => !prev)}
-                onBackHome={() => navigateHome()}
-                onBookDiagnostic={() => openBusinessBooking()}
-              />
+              <Suspense
+                fallback={
+                  <div className="min-h-[60vh] flex items-center justify-center text-sm text-[var(--ink-muted)]">
+                    {lang === 'ar' ? 'جاري تحميل المشاريع...' : 'Loading projects...'}
+                  </div>
+                }
+              >
+                <ProjectsPage
+                  t={t}
+                  lang={lang}
+                  isDark={isDark}
+                  onToggleLang={toggleLang}
+                  onToggleTheme={() => setIsDark((prev) => !prev)}
+                  onBackHome={() => navigateHome()}
+                  onBookDiagnostic={() => openBusinessBooking()}
+                />
+              </Suspense>
             </motion.main>
           ) : (
             <motion.main
@@ -214,7 +258,7 @@ export default function App() {
                 t={t}
                 lang={lang}
                 isDark={isDark}
-                onToggleLang={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
+                onToggleLang={toggleLang}
                 onToggleTheme={() => setIsDark((prev) => !prev)}
                 onBookClick={() => openBusinessBooking()}
               />

@@ -241,9 +241,11 @@ export function ProjectArchitectureDiagram({
                 <foreignObject x={rx + 10} y={ry + 24} width={boxW - 20} height={38}>
                   <div
                     dir={lang === 'ar' ? 'rtl' : 'ltr'}
-                    className="text-[11px] leading-snug font-semibold text-[#F6F1E7] line-clamp-2 text-center flex items-center justify-center h-full"
+                    className="flex items-center justify-center h-full px-1 text-center"
                   >
-                    {node.title}
+                    <span className="text-[11px] leading-snug font-semibold text-[#F6F1E7] line-clamp-2">
+                      {node.title}
+                    </span>
                   </div>
                 </foreignObject>
               </g>

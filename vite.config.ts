@@ -21,86 +21,199 @@ function escapeHtml(text: string): string {
     .replace(/>/g, '&gt;');
 }
 
-function buildProjectsHtml(baseHtml: string): string {
-  const projectsTitle = 'Our Projects | dabbrha — Custom Operational Systems & AI Automation (NDA)';
-  const projectsDesc =
-    'Explore 6 production operational architectures engineered by dabbrha across Jordan and Saudi Arabia: multi-vendor auctions, clinic AI triage in Amman, FMCG imports, SME BI, Tabuk EdTech, and published AI reliability research.';
-  const projectsUrl = 'https://dabbrha.agency/projects/';
+function replaceMetaAndLinks(
+  baseHtml: string,
+  opts: {
+    langAttr: string;
+    dirAttr: string;
+    title: string;
+    desc: string;
+    canonicalUrl: string;
+    enUrl: string;
+    arUrl: string;
+    ogLocale: string;
+    ogLocaleAlt: string;
+    schema?: unknown;
+    staticBody?: string;
+  }
+): string {
+  let out = baseHtml;
+  out = out.replace(
+    /<html lang="[^"]*" dir="[^"]*" class="dark">/,
+    `<html lang="${opts.langAttr}" dir="${opts.dirAttr}" class="dark">`
+  );
+  out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(opts.title)}</title>`);
+  out = out.replace(
+    /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
+    `<meta name="description" content="${escapeHtml(opts.desc)}" />`
+  );
+  out = out.replace(
+    /<link rel="canonical" href="[^"]*" \/>/,
+    `<link rel="canonical" href="${opts.canonicalUrl}" />`
+  );
+  out = out.replace(
+    /<link rel="alternate" hreflang="en" href="[^"]*" \/>/,
+    `<link rel="alternate" hreflang="en" href="${opts.enUrl}" />`
+  );
+  out = out.replace(
+    /<link rel="alternate" hreflang="ar" href="[^"]*" \/>/,
+    `<link rel="alternate" hreflang="ar" href="${opts.arUrl}" />`
+  );
+  out = out.replace(
+    /<link rel="alternate" hreflang="x-default" href="[^"]*" \/>/,
+    `<link rel="alternate" hreflang="x-default" href="${opts.enUrl}" />`
+  );
+  out = out.replace(
+    /<meta property="og:url" content="[\s\S]*?" \/>/,
+    `<meta property="og:url" content="${opts.canonicalUrl}" />`
+  );
+  out = out.replace(
+    /<meta property="og:title" content="[\s\S]*?" \/>/,
+    `<meta property="og:title" content="${escapeHtml(opts.title)}" />`
+  );
+  out = out.replace(
+    /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
+    `<meta property="og:description" content="${escapeHtml(opts.desc)}" />`
+  );
+  out = out.replace(
+    /<meta property="og:locale" content="[^"]*" \/>/,
+    `<meta property="og:locale" content="${opts.ogLocale}" />`
+  );
+  out = out.replace(
+    /<meta property="og:locale:alternate" content="[^"]*" \/>/,
+    `<meta property="og:locale:alternate" content="${opts.ogLocaleAlt}" />`
+  );
+  out = out.replace(
+    /<meta name="twitter:title" content="[\s\S]*?" \/>/,
+    `<meta name="twitter:title" content="${escapeHtml(opts.title)}" />`
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
+    `<meta name="twitter:description" content="${escapeHtml(opts.desc)}" />`
+  );
 
-  const projectsSchema = {
+  if (opts.schema) {
+    out = out.replace(
+      /(<script type="application\/ld\+json">)[\s\S]*?(<\/script>)/,
+      `$1\n${JSON.stringify(opts.schema, null, 2)}\n    $2`
+    );
+  }
+  if (opts.staticBody) {
+    out = out.replace(
+      /<div id="root">[\s\S]*?<\/div>\s*(?=<script type="module")/,
+      `${opts.staticBody}\n    `
+    );
+  }
+  return out;
+}
+
+function buildProjectsSchema(url: string, title: string, desc: string, lang: 'en' | 'ar') {
+  return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://dabbrha.agency/projects/#webpage',
-        url: projectsUrl,
-        name: projectsTitle,
-        description: projectsDesc,
-        inLanguage: ['en', 'ar'],
+        '@id': `${url}#webpage`,
+        url,
+        name: title,
+        description: desc,
+        inLanguage: lang,
         isPartOf: {'@id': 'https://dabbrha.agency/#website'},
       },
       {
         '@type': 'ItemList',
-        name: 'dabbrha Engineered Systems (NDA Protected)',
+        name: lang === 'ar' ? 'مشاريع dabbrha الهندسية (محمية بـ NDA)' : 'dabbrha Engineered Systems (NDA Protected)',
         numberOfItems: 6,
         itemListElement: [
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'Multi-Vendor Online Auctions & E-Commerce Operations Platform (500+ Products)',
+            name:
+              lang === 'ar'
+                ? 'منصة مزادات إلكترونية متكاملة متعددة التجار (+500 منتج)'
+                : 'Multi-Vendor Online Auctions & E-Commerce Operations Platform (500+ Products)',
             description:
-              'Custom auction operations platform with dynamic bidding rules, Supabase/PostgreSQL, n8n/Make.com automation, and payment/courier integrations.',
+              lang === 'ar'
+                ? 'نظام مزادات مخصص بقواعد ديناميكية وربط مع الدفع والتوصيل عبر Supabase/PostgreSQL و n8n/Make.com.'
+                : 'Custom auction operations platform with dynamic bidding rules, Supabase/PostgreSQL, n8n/Make.com automation, and payment/courier integrations.',
           },
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'AI Reception Assistant & Case Triage MVP for a Specialty Clinic in Amman, Jordan',
+            name:
+              lang === 'ar'
+                ? 'مساعد استقبال ذكي وإدارة حالات لعيادة تخصصية في عمّان (MVP)'
+                : 'AI Reception Assistant & Case Triage MVP for a Specialty Clinic in Amman, Jordan',
             description:
-              '24/7 Telegram/WhatsApp AI router handling clinic FAQ RAG, calendar booking, and RBAC staff escalation.',
+              lang === 'ar'
+                ? 'موجه رسائل ذكي عبر Telegram / WhatsApp لقاعدة معرفة العيادة وحجز المواعيد والتصعيد مع RBAC.'
+                : '24/7 Telegram/WhatsApp AI router handling clinic FAQ RAG, calendar booking, and RBAC staff escalation.',
           },
           {
             '@type': 'ListItem',
             position: 3,
-            name: 'Automation & Coordination Architecture for Food Import & Distribution (FMCG)',
+            name:
+              lang === 'ar'
+                ? 'نظام أتمتة وتنسيق لاستيراد وتوزيع المواد الغذائية (FMCG)'
+                : 'Automation & Coordination Architecture for Food Import & Distribution (FMCG)',
             description:
-              'Unified APIs, n8n/Make.com pipelines, backend validation, and early inventory shortage alerts.',
+              lang === 'ar'
+                ? 'توحيد البيانات في APIs ومسارات n8n/Make.com والتحقق الخلفي وتنبيهات النواقص المبكرة.'
+                : 'Unified APIs, n8n/Make.com pipelines, backend validation, and early inventory shortage alerts.',
           },
           {
             '@type': 'ListItem',
             position: 4,
-            name: 'Order Lifecycle Automation & Executive BI Dashboard Infrastructure (500+ Concurrent Tx)',
+            name:
+              lang === 'ar'
+                ? 'بنية تحتية لأتمتة دورة الطلبات ولوحة قيادة تنفيذية (+500 معاملة متزامنة)'
+                : 'Order Lifecycle Automation & Executive BI Dashboard Infrastructure (500+ Concurrent Tx)',
             description:
-              'Stress-tested for 500+ concurrent transactions, cutting processing time by 85% and near-0% errors with Power BI and RBAC/RLS.',
+              lang === 'ar'
+                ? 'اجتياز اختبار 500+ معاملة متزامنة، تقليص زمن المعالجة 85%، وخفض الأخطاء لقرابة 0% مع Power BI و RBAC/RLS.'
+                : 'Stress-tested for 500+ concurrent transactions, cutting processing time by 85% and near-0% errors with Power BI and RBAC/RLS.',
           },
           {
             '@type': 'ListItem',
             position: 5,
-            name: 'EdTech Automation & Dual AI Agents for Schools in Tabuk, Saudi Arabia',
+            name:
+              lang === 'ar'
+                ? 'نظام أتمتة تعليمي ووكلاء متابعة للطلاب والمعلمين في تبوك، السعودية'
+                : 'EdTech Automation & Dual AI Agents for Schools in Tabuk, Saudi Arabia',
             description:
-              'Integration bridge with the Saudi e-learning platform providing dedicated student chatbots and per-teacher AI follow-up agents.',
+              lang === 'ar'
+                ? 'ربط الموقع بمنصة التعليم الإلكتروني السعودية مع شات بوت لكل طالب ووكيل AI لكل معلم.'
+                : 'Integration bridge with the Saudi e-learning platform providing dedicated student chatbots and per-teacher AI follow-up agents.',
           },
           {
             '@type': 'ListItem',
             position: 6,
             item: {
               '@type': 'ScholarlyArticle',
-              name: 'Automated Reliability & Calibration Auditing Framework for LLMs (6,980 Simulation Trials)',
+              name:
+                lang === 'ar'
+                  ? 'إطار تدقيق واختبار موثوقية نماذج الذكاء الاصطناعي (6,980 محاكاة)'
+                  : 'Automated Reliability & Calibration Auditing Framework for LLMs (6,980 Simulation Trials)',
               url: 'https://zenodo.org/records/24899686',
               sameAs: 'https://zenodo.org/records/24899686',
               description:
-                'Automated Python auditing framework evaluating 6,980 trials across Qwen2.5-3B-Instruct and Qwen2.5-7B-Instruct on Jordan quarterly unemployment data (2020-2021).',
+                lang === 'ar'
+                  ? 'إطار تدقيق آلي بلغة Python لتقييم 6,980 تجربة محاكاة لنماذج Qwen2.5-3B و 7B على بيانات البطالة الأردنية (2020-2021).'
+                  : 'Automated Python auditing framework evaluating 6,980 trials across Qwen2.5-3B-Instruct and Qwen2.5-7B-Instruct on Jordan quarterly unemployment data (2020-2021).',
             },
           },
         ],
       },
     ],
   };
+}
 
-  const staticBody = `<div id="root">
+function buildProjectsStaticBody(desc: string): string {
+  return `<div id="root">
       <main lang="en">
         <header>
           <h1>Our Projects | dabbrha (دبّرها) — NDA-Protected Operational Systems Across Jordan &amp; Saudi Arabia</h1>
-          <p>${escapeHtml(projectsDesc)}</p>
+          <p>${escapeHtml(desc)}</p>
         </header>
         <section>
           <h2>Selected Systems (NDA Protected)</h2>
@@ -126,47 +239,6 @@ function buildProjectsHtml(baseHtml: string): string {
         </section>
       </main>
     </div>`;
-
-  let out = baseHtml;
-  out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(projectsTitle)}</title>`);
-  out = out.replace(
-    /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/,
-    `<meta name="description" content="${escapeHtml(projectsDesc)}" />`
-  );
-  out = out.replace(
-    /<link rel="canonical" href="https:\/\/dabbrha\.agency\/" \/>/,
-    `<link rel="canonical" href="${projectsUrl}" />`
-  );
-  out = out.replaceAll(
-    'href="https://dabbrha.agency/"',
-    `href="${projectsUrl}"`
-  );
-  out = out.replace(
-    /<meta property="og:url" content="[\s\S]*?" \/>/,
-    `<meta property="og:url" content="${projectsUrl}" />`
-  );
-  out = out.replace(
-    /<meta property="og:title" content="[\s\S]*?" \/>/,
-    `<meta property="og:title" content="${escapeHtml(projectsTitle)}" />`
-  );
-  out = out.replace(
-    /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/,
-    `<meta property="og:description" content="${escapeHtml(projectsDesc)}" />`
-  );
-  out = out.replace(
-    /<meta name="twitter:title" content="[\s\S]*?" \/>/,
-    `<meta name="twitter:title" content="${escapeHtml(projectsTitle)}" />`
-  );
-  out = out.replace(
-    /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
-    `<meta name="twitter:description" content="${escapeHtml(projectsDesc)}" />`
-  );
-  out = out.replace(
-    /(<script type="application\/ld\+json">)[\s\S]*?(<\/script>)/,
-    `$1\n${JSON.stringify(projectsSchema, null, 2)}\n    $2`
-  );
-  out = out.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<script type="module")/, `${staticBody}\n    `);
-  return out;
 }
 
 export default defineConfig(() => {
@@ -218,9 +290,9 @@ export default defineConfig(() => {
           return updated;
         },
       },
-      // Generates dist/projects/index.html so /projects/ returns HTTP 200 with dedicated SEO & Schema on GitHub Pages.
+      // Generates dedicated static HTML entrypoints for /projects/, /ar/, and /ar/projects/ with HTTP 200 SEO & Schema.
       {
-        name: 'generate-projects-route-html',
+        name: 'generate-static-routes-html',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
@@ -232,9 +304,86 @@ export default defineConfig(() => {
             return;
           }
           const baseHtml = fs.readFileSync(builtIndex, 'utf-8');
+
+          const projectsEnTitle =
+            'Our Projects | dabbrha — Custom Operational Systems & AI Automation (NDA)';
+          const projectsEnDesc =
+            'Explore 6 production operational architectures engineered by dabbrha across Jordan and Saudi Arabia: multi-vendor auctions, clinic AI triage in Amman, FMCG imports, SME BI, Tabuk EdTech, and published AI reliability research.';
           const projectsDir = path.join(distDir, 'projects');
           fs.mkdirSync(projectsDir, {recursive: true});
-          fs.writeFileSync(path.join(projectsDir, 'index.html'), buildProjectsHtml(baseHtml), 'utf-8');
+          fs.writeFileSync(
+            path.join(projectsDir, 'index.html'),
+            replaceMetaAndLinks(baseHtml, {
+              langAttr: 'en',
+              dirAttr: 'ltr',
+              title: projectsEnTitle,
+              desc: projectsEnDesc,
+              canonicalUrl: 'https://dabbrha.agency/projects/',
+              enUrl: 'https://dabbrha.agency/projects/',
+              arUrl: 'https://dabbrha.agency/ar/projects/',
+              ogLocale: 'en_US',
+              ogLocaleAlt: 'ar_JO',
+              schema: buildProjectsSchema(
+                'https://dabbrha.agency/projects/',
+                projectsEnTitle,
+                projectsEnDesc,
+                'en'
+              ),
+              staticBody: buildProjectsStaticBody(projectsEnDesc),
+            }),
+            'utf-8'
+          );
+
+          const arHomeTitle =
+            'dabbrha | هندسة الأنظمة التشغيلية المخصصة والأتمتة وتحليل البيانات في عمّان';
+          const arHomeDesc =
+            'وكالة dabbrha تبني أنظمة تشغيلية مخصصة بالكامل (100% Custom) تجمع الأتمتة، ووكلاء الذكاء الاصطناعي، وتحليلات البيانات اللحظية للشركات والعيادات في الأردن لإيقاف الاستنزاف الصامت.';
+          const arDir = path.join(distDir, 'ar');
+          fs.mkdirSync(arDir, {recursive: true});
+          fs.writeFileSync(
+            path.join(arDir, 'index.html'),
+            replaceMetaAndLinks(baseHtml, {
+              langAttr: 'ar',
+              dirAttr: 'rtl',
+              title: arHomeTitle,
+              desc: arHomeDesc,
+              canonicalUrl: 'https://dabbrha.agency/ar/',
+              enUrl: 'https://dabbrha.agency/',
+              arUrl: 'https://dabbrha.agency/ar/',
+              ogLocale: 'ar_JO',
+              ogLocaleAlt: 'en_US',
+            }),
+            'utf-8'
+          );
+
+          const arProjectsTitle =
+            'مشاريعنا | dabbrha — أنظمة تشغيلية وأتمتة ووكلاء ذكاء اصطناعي (NDA)';
+          const arProjectsDesc =
+            'استعرض 6 مشاريع وبنى تحتية حقيقية هندستها dabbrha في الأردن والسعودية: منصات مزادات، وكلاء ذكاء اصطناعي للعيادات والتعليم في تبوك، وأتمتة الاستيراد والتشغيل.';
+          const arProjectsDir = path.join(arDir, 'projects');
+          fs.mkdirSync(arProjectsDir, {recursive: true});
+          fs.writeFileSync(
+            path.join(arProjectsDir, 'index.html'),
+            replaceMetaAndLinks(baseHtml, {
+              langAttr: 'ar',
+              dirAttr: 'rtl',
+              title: arProjectsTitle,
+              desc: arProjectsDesc,
+              canonicalUrl: 'https://dabbrha.agency/ar/projects/',
+              enUrl: 'https://dabbrha.agency/projects/',
+              arUrl: 'https://dabbrha.agency/ar/projects/',
+              ogLocale: 'ar_JO',
+              ogLocaleAlt: 'en_US',
+              schema: buildProjectsSchema(
+                'https://dabbrha.agency/ar/projects/',
+                arProjectsTitle,
+                arProjectsDesc,
+                'ar'
+              ),
+              staticBody: buildProjectsStaticBody(arProjectsDesc),
+            }),
+            'utf-8'
+          );
         },
       },
       // Copies src/assets into dist/ so root-relative URLs like

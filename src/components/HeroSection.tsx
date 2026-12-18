@@ -171,7 +171,7 @@ export function HeroSection({
               {/* Animated Top Pipeline Progress Beam */}
               <div className="absolute top-0 inset-x-0 h-[2px] bg-[var(--border-hairline)]/40 overflow-hidden">
                 <motion.div
-                  className="h-full bg-[var(--gold-bright)] origin-start"
+                  className={`h-full bg-[var(--gold-bright)] ${isRtl ? 'origin-right' : 'origin-left'}`}
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: activeStep / 3 }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}

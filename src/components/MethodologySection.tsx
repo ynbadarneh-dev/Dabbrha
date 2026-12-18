@@ -102,7 +102,7 @@ export function MethodologySection({ t, lang, onOpenProjects }: MethodologySecti
             {/* Animated stage progress bar */}
             <div className="absolute top-0 inset-x-0 h-[2px] bg-[var(--border-hairline)]/40 overflow-hidden">
               <motion.div
-                className="h-full bg-[var(--gold-bright)] origin-start"
+                className={`h-full bg-[var(--gold-bright)] ${isRtl ? 'origin-right' : 'origin-left'}`}
                 animate={{ scaleX: (activeStageIdx + 1) / 4 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 28 }}
               />
