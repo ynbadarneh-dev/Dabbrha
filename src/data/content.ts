@@ -73,12 +73,13 @@ export interface ContentBundle {
     title: string;
     subtitle: string;
     presetLabel: string;
-    presets: { id: SectorId; label: string; weekly: number; mins: number; dealJod: number; leakPct: number }[];
+    presets: { id: SectorId; label: string; weekly: number; mins: number; dealJod: number; leakPct: number; closePct: number }[];
     sliders: {
       weekly: string;
       mins: string;
       dealJod: string;
       leakPct: string;
+      closePct: string;
     };
     metrics: {
       hoursLost: string;
@@ -88,6 +89,7 @@ export interface ContentBundle {
       effortTitle: string;
       effortValueSuffix: string;
       effortDesc: string;
+      disclaimer: string;
       ctaWithCalc: string;
     };
     pillarsTitle: string;
@@ -127,6 +129,13 @@ export interface ContentBundle {
     pricingTitle: string;
     pricingAnchor: string;
     pricingTiers: { name: string; cadence: string; figure: string; desc: string }[];
+    founder: {
+      kicker: string;
+      title: string;
+      body: string;
+      badge: string;
+      cta: string;
+    };
   };
   initiative: {
     kicker: string;
@@ -177,6 +186,7 @@ export interface ContentBundle {
     successTitle: string;
     successBody: string;
     whatsappDirect: string;
+    privacyNote: string;
     close: string;
   };
 }
@@ -209,7 +219,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
         'ما بتنتقل للاشتراك الشهري إلا بعد ما تشوف العائد الفعلي بأرقامك',
       ],
       simulatorHeader: 'شاهد كيف بيشتغل النظام لحاله',
-      simulatorStatus: 'مثال حي',
+      simulatorStatus: 'عرض تجريبي ببيانات افتراضية',
       runStepLabel: 'أعد التشغيل',
       scenarios: [
         {
@@ -275,25 +285,27 @@ export const CONTENT: Record<Lang, ContentBundle> = {
         'ساعات موظفين بتروح بالنسخ واللصق، وزبائن بيبردوا لأن الرد تأخر. حرّك المؤشرات وشوف كم دينار وساعة بتخسر شهرياً.',
       presetLabel: 'اختار طبيعة عملك:',
       presets: [
-        { id: 'clinics', label: 'عيادة / تجميل', weekly: 120, mins: 6, dealJod: 180, leakPct: 20 },
-        { id: 'trade', label: 'تجارة / استيراد', weekly: 80, mins: 12, dealJod: 650, leakPct: 15 },
-        { id: 'realestate', label: 'عقارات', weekly: 60, mins: 10, dealJod: 1200, leakPct: 18 },
-        { id: 'academies', label: 'تدريب / سياحة', weekly: 200, mins: 5, dealJod: 140, leakPct: 22 },
+        { id: 'clinics', label: 'عيادة / تجميل', weekly: 120, mins: 6, dealJod: 180, leakPct: 20, closePct: 30 },
+        { id: 'trade', label: 'تجارة / استيراد', weekly: 80, mins: 12, dealJod: 650, leakPct: 15, closePct: 25 },
+        { id: 'realestate', label: 'عقارات', weekly: 60, mins: 10, dealJod: 1200, leakPct: 18, closePct: 15 },
+        { id: 'academies', label: 'تدريب / سياحة', weekly: 200, mins: 5, dealJod: 140, leakPct: 22, closePct: 30 },
       ],
       sliders: {
         weekly: 'كم استفسار أو معاملة بتوصلك بالأسبوع؟',
         mins: 'كم دقيقة بياخذ الموظف بالرد والتسجيل يدوياً؟',
         dealJod: 'كم متوسط قيمة الزبون أو الطلب (دينار)؟',
-        leakPct: 'تقدير الزبائن اللي بيضيعوا بسبب التأخير أو نسيان المتابعة',
+        leakPct: 'نسبة الاستفسارات المتأخر عليها أو المنسية',
+        closePct: 'معدل التحويل المتوقع من استفسار إلى عميل فعلي',
       },
       metrics: {
         hoursLost: 'وقت ضايع بالشغل المتكرر',
         hoursUnit: 'ساعة / شهر',
-        monthlyLoss: 'خسارة متوقعة من زبائن متسرّبين',
+        monthlyLoss: 'إيرادات محتملة مُعرّضة للتسرب (تقديرية)',
         jodUnit: 'دينار / شهر',
         effortTitle: 'الجهد البشري المهدر',
         effortValueSuffix: 'موظف كامل',
         effortDesc: 'هذا الوقت بتدفع راتبه على النقل والرد المكرر بدل ما يركز موظفك على البيع وخدمة الزبائن.',
+        disclaimer: 'تقدير حسابي مبني على مدخلاتك لإجمالي الإيرادات المحتملة (وليس صافي الربح) قبل احتساب هامش ربحك الفعلي.',
         ctaWithCalc: 'أوقف هذه الخسارة الآن — احجز فحص مجاني',
       },
       pillarsTitle: 'شو اللي بيفرق لما نرتّب لك الشغل؟',
@@ -340,7 +352,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       subtitle: 'بنينا حلول عملية مجرّبة بتوقف النزيف وبترفع أرباحك في القطاعات اليومية.',
       beforeLabel: 'قبل دبّرها',
       afterLabel: 'مع دبّرها',
-      briefLabel: 'ملخص 8:00 صباحاً',
+      briefLabel: 'نموذج تقرير 8:00 ص (محاكاة)',
       ctaLabel: 'احجز فحص لقطاعك',
       items: [
         {
@@ -355,7 +367,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
             'تقرير صباحي يومي بعدد المواعيد ومصدر كل مريض',
           ],
           artifactTitle: 'ملخص العيادة على موبايلك',
-          artifactSubtitle: 'يوصلك يومياً الساعة 8:00 صباحاً',
+          artifactSubtitle: 'عرض تجريبي ببيانات افتراضية · يوصلك يومياً 8:00 ص',
           beforeItems: [
             'رسائل الليل بتضيع أو تتأخر للظهر',
             'ضغط وتكرار نفس الأسئلة على موظفة الاستقبال',
@@ -386,7 +398,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
             'كشف الأصناف البطيئة اللي مجمّدة السيولة النقدية',
           ],
           artifactTitle: 'تقرير التكلفة والسيولة الصباحي',
-          artifactSubtitle: 'أرقام دقيقة بدون تعب الإكسل',
+          artifactSubtitle: 'عرض تجريبي ببيانات افتراضية · بدون تعب الإكسل',
           beforeItems: [
             'تقدير التكلفة باليد واحتمال خسارة بالهامش بدون ما تحس',
             'بضاعة نايمة بالمستودع شهور بتاكل من الكاش',
@@ -417,7 +429,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
             'معرفة أي إعلان بيجيب مشترين حقيقيين ومش مجرد أسئلة',
           ],
           artifactTitle: 'متابعة الصفقات والمعاينات',
-          artifactSubtitle: 'تغطية فورية 24 ساعة',
+          artifactSubtitle: 'عرض تجريبي ببيانات افتراضية · تغطية آلية 24/7',
           beforeItems: [
             'أرقام مشترين جادين بتضيع بين عشرات المكالمات',
             'تأخير إرسال المواصفات بيبرد حماس المشتري',
@@ -448,7 +460,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
             'متابعة الخريجين والمسافرين لزيادة التوصيات وتكرار الحجز',
           ],
           artifactTitle: 'مؤشر التسجيل واستيعاب الضغط',
-          artifactSubtitle: 'بدون توظيف إضافي وقت الذروة',
+          artifactSubtitle: 'عرض تجريبي ببيانات افتراضية · بدون توظيف إضافي',
           beforeItems: [
             'تأخر الرد وقت إطلاق حملة إعلانية أو موسم سفر',
             'ضياع جوازات أو شهادات بين محادثات الموظفين',
@@ -530,38 +542,38 @@ export const CONTENT: Record<Lang, ContentBundle> = {
         },
       ],
       securityKicker: 'أمان وخصوصية بيانات شركتك',
-      securityTitle: 'بياناتك ملكك وحدك — محمية بالكامل ومتوافقة مع قانون حماية البيانات الأردني',
-      securityLaw: 'توافق كامل مع قانون حماية البيانات رقم (24) لسنة 2023',
+      securityTitle: 'بياناتك محمية بهندسة عزل الصلاحيات وتقليل المخاطر',
+      securityLaw: 'مصمّم وفق مبادئ تقليل البيانات وضبط الصلاحيات المتوافقة مع معايير قانون حماية البيانات رقم (24) لسنة 2023',
       securityRules: [
         {
           num: '01',
           title: 'دخول آمن وموثوق',
-          desc: 'نعتمد على أنظمة حماية عالمية موثوقة لحسابات شركتك بدل الحلول البدائية المعرضة للاختراق.',
+          desc: 'نعتمد على مزودي مصادقة عالميين موثوقين لحسابات شركتك بدل الحلول البدائية المعرضة للاختراق.',
         },
         {
           num: '02',
           title: 'كل موظف يشوف شغله فقط',
-          desc: 'فصل تام للصلاحيات؛ ما في موظف بيقدر يشوف أرقام أو ملفات خارج نطاق عمله المحدد.',
+          desc: 'فصل للصلاحيات (RBAC / RLS)؛ كل موظف يصل فقط إلى الأرقام والملفات ضمن نطاق دوره المحدد.',
         },
         {
           num: '03',
           title: 'حماية الأسعار والحسابات',
-          desc: 'كل الأسعار والتكاليف بتنحسب بخوادم محمية ومستحيل التلاعب فيها من شاشة المستخدم.',
+          desc: 'تُحسب الأسعار والتكاليف وتُتحقق في الطبقة الخلفية (Backend) مع فصل الصلاحيات لمنع التعديل غير المصرح به من الواجهة.',
         },
         {
           num: '04',
           title: 'تشفير ونسخ احتياطية',
-          desc: 'ما بنخزن أي بيانات بنكية غير ضرورية، مع تشفير كامل ونسخ احتياطية دائمة لبياناتك.',
+          desc: 'تقليل تخزين البيانات الحساسة قدر الإمكان، مع تشفير الاتصال وتوفير نسخ احتياطية دورية حسب نطاق النظام.',
         },
         {
           num: '05',
           title: 'فحص شامل قبل الإطلاق',
-          desc: 'بنراجع كل خطوة وحركة بالنظام ونتأكد من خلوها من أي ثغرة قبل ما يبدأ فريقك باستخدامه.',
+          desc: 'مراجعة كل خطوة وربط تقني تحت الاختبار الفعلي قبل بدء فريقك باستخدام النظام.',
         },
       ],
       pricingKicker: 'الاستثمار والعائد',
       pricingTitle: 'تكلفة واضحة وأقل من راتب موظف واحد',
-      pricingAnchor: 'إذا كان النظام بيوفر عليك خسارة 1,000+ دينار شهرياً، فالاشتراك الشهري يُغطى من أول أسبوع شغل.',
+      pricingAnchor: 'إذا كان النظام يوفّر عليك ساعات عمل وفرصاً مفقودة تفوق قيمته، فالاشتراك الشهري يغطي تكلفته من الأسابيع الأولى.',
       pricingTiers: [
         {
           name: 'تأسيس وتفصيل النظام',
@@ -573,7 +585,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
           name: 'الاستدامة والمتابعة الشهرية',
           cadence: 'اشتراك شهري ثابت',
           figure: '250 – 600 د.أ / شهر',
-          desc: 'مقابل استقرار النظام 24 ساعة، المراقبة المستمرة، التحديثات، والدعم المباشر لفريقك.',
+          desc: 'تشمل المراقبة الآلية للتشغيل 24/7، الصيانة الدورية، التحديثات، والدعم الشخصي خلال ساعات العمل (مع استجابة للأعطال الحرجة وفق الاتفاق).',
         },
         {
           name: 'توسعات وميزات جديدة',
@@ -582,6 +594,13 @@ export const CONTENT: Record<Lang, ContentBundle> = {
           desc: 'إضافة فروع جديدة أو تقارير إضافية بسعر مستقل متى ما احتاج عملك يكبر.',
         },
       ],
+      founder: {
+        kicker: 'تواصل مباشر بدون وسطاء',
+        title: 'بتشتغل مباشرة مع المؤسس ومهندس النظام',
+        body: 'أنا مؤسس dabbrha ومهندس الأنظمة المسؤول شخصياً عن تحليل عملياتك، وبناء النظام، وتسليمه ومتابعته. بتتواصل معي مباشرة طوال المشروع—بدون مدراء حسابات أو نقل تفاصيل عبر وسطاء.',
+        badge: 'هندسة نشر ميداني مباشر (FDE) · عمّان، الأردن',
+        cta: 'تواصل معي مباشرة',
+      },
     },
     initiative: {
       kicker: 'رسالتنا للمجتمع',
@@ -626,7 +645,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
         },
         {
           q: 'كيف تضمن dabbrha أمان البيانات والخصوصية؟',
-          a: 'تطبق dabbrha معايير صارمة لعزل صلاحيات الوصول على مستوى البيانات (Role-Based Access Control / RLS)، والتحقق من المنطق والأرقام في الطبقة الخلفية (Backend) وليس في الواجهة، وتقليل تخزين البيانات الحساسة، مع الالتزام بمتطلبات قانون حماية البيانات الشخصية الأردني رقم (24) لسنة 2023.',
+          a: 'تطبق dabbrha معايير صارمة لعزل صلاحيات الوصول على مستوى البيانات (Role-Based Access Control / RLS)، والتحقق من المنطق والأرقام في الطبقة الخلفية (Backend) وليس في الواجهة، وتقليل تخزين البيانات الحساسة، بما ينسجم مع مبادئ حماية البيانات الشخصية في الأردن (قانون رقم 24 لسنة 2023).',
         },
         {
           q: 'كيف تعمل هيكلة التسعير في dabbrha؟',
@@ -641,13 +660,13 @@ export const CONTENT: Record<Lang, ContentBundle> = {
     footer: {
       brandLine: 'دبّرها · dabbrha',
       tagline: 'عمّان، الأردن · هندسة الأنظمة التشغيلية المخصصة والأتمتة ووكلاء الذكاء الاصطناعي (ASaaS | FDE)',
-      contactLabel: 'تواصل معنا مباشرة',
+      contactLabel: 'تواصل معي مباشرة',
     },
     modal: {
       modeBusiness: 'فحص مجاني لعملي',
       modeWorkshop: 'الورشة المجانية للشباب',
       titleBusiness: 'احجز جلسة الفحص المجانية',
-      subtitleBusiness: 'اختر مجالك واكتب أكبر تحدي بتواجهه يومياً، ورح نتواصل معك خلال ساعات لتحديد موعد مناسب.',
+      subtitleBusiness: 'اختر مجالك واكتب أكبر تحدي بتواجهه يومياً، وسأتواصل معك مباشرة لتحديد موعد مناسب.',
       titleWorkshop: 'سجّل اهتمامك بالورشة المجانية',
       subtitleWorkshop: 'ورشات تطبيقية مجانية لبناء أنظمة عملية بالذكاء الاصطناعي. اترك بياناتك لتصلك الدعوة فور فتح التسجيل.',
       sectorLabel: 'مجال عملك',
@@ -662,8 +681,9 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       validationError: 'يرجى كتابة التفاصيل وإدخال رقم موبايل وبريد إلكتروني صحيحين.',
       submitError: 'تعذر حفظ الطلب تلقائياً الآن. يمكنك المحاولة مجدداً أو الإرسال مباشرة عبر واتساب.',
       successTitle: 'وصلنا طلبك بنجاح!',
-      successBody: 'تم تسجيل بياناتك لدينا بنجاح، وسيتواصل معك فريقنا خلال أقل من 6 ساعات عمل. يمكنك أيضاً متابعة المحادثة على واتساب.',
+      successBody: 'تم تسجيل بياناتك بنجاح، وسأتواصل معك شخصياً خلال ساعات العمل القادمة (بحد أقصى 6 ساعات عمل). يمكنك أيضاً متابعة المحادثة على واتساب.',
       whatsappDirect: 'إرسال الملخص عبر واتساب',
+      privacyNote: 'خصوصيتك محفوظة: تُستخدم بياناتك فقط للتواصل معك حول جلسة الفحص أو الورشة ولا تُشارك مع أي طرف ثالث.',
       close: 'إغلاق',
     },
   },
@@ -694,7 +714,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
         'You only move to a monthly plan after seeing measurable results in your own numbers',
       ],
       simulatorHeader: 'See How Your System Works Automatically',
-      simulatorStatus: 'Live Example',
+      simulatorStatus: 'Simulated Demo · Sample Data',
       runStepLabel: 'Replay',
       scenarios: [
         {
@@ -760,25 +780,27 @@ export const CONTENT: Record<Lang, ContentBundle> = {
         'Hours wasted copying messages into spreadsheets, and warm buyers slipping away while waiting for a reply. Adjust the sliders to see your monthly cost.',
       presetLabel: 'Pick your business type:',
       presets: [
-        { id: 'clinics', label: 'Clinic / Aesthetics', weekly: 120, mins: 6, dealJod: 180, leakPct: 20 },
-        { id: 'trade', label: 'Import / Trade', weekly: 80, mins: 12, dealJod: 650, leakPct: 15 },
-        { id: 'realestate', label: 'Real Estate', weekly: 60, mins: 10, dealJod: 1200, leakPct: 18 },
-        { id: 'academies', label: 'Training / Travel', weekly: 200, mins: 5, dealJod: 140, leakPct: 22 },
+        { id: 'clinics', label: 'Clinic / Aesthetics', weekly: 120, mins: 6, dealJod: 180, leakPct: 20, closePct: 30 },
+        { id: 'trade', label: 'Import / Trade', weekly: 80, mins: 12, dealJod: 650, leakPct: 15, closePct: 25 },
+        { id: 'realestate', label: 'Real Estate', weekly: 60, mins: 10, dealJod: 1200, leakPct: 18, closePct: 15 },
+        { id: 'academies', label: 'Training / Travel', weekly: 200, mins: 5, dealJod: 140, leakPct: 22, closePct: 30 },
       ],
       sliders: {
         weekly: 'How many customer inquiries or orders arrive per week?',
         mins: 'Manual minutes spent replying and logging each one?',
         dealJod: 'Average value of one customer or order (JOD)?',
-        leakPct: 'Estimated customers lost due to slow replies or missed follow-up',
+        leakPct: 'Share of inquiries delayed or missed',
+        closePct: 'Expected inquiry-to-sale conversion rate',
       },
       metrics: {
         hoursLost: 'Time wasted on repetitive manual tasks',
         hoursUnit: 'hrs / month',
-        monthlyLoss: 'Estimated monthly revenue leaking away',
+        monthlyLoss: 'Estimated monthly revenue at risk',
         jodUnit: 'JOD / month',
         effortTitle: 'Absorbed Staff Capacity',
         effortValueSuffix: 'Full-Time Staff',
         effortDesc: 'Salary hours spent on copy-pasting and repetitive answers instead of growing sales.',
+        disclaimer: 'Estimate based on your inputs showing potential gross revenue at risk (not net profit) before applying your margin.',
         ctaWithCalc: 'Stop This Loss — Book Your Free Audit',
       },
       pillarsTitle: 'What actually changes when your work runs smoothly?',
@@ -825,7 +847,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       subtitle: 'Practical, proven systems tailored to eliminate daily friction and protect profit margins.',
       beforeLabel: 'Before dabbrha',
       afterLabel: 'With dabbrha',
-      briefLabel: '8:00 AM Summary',
+      briefLabel: '8:00 AM Brief (Sample)',
       ctaLabel: 'Book Audit for Your Sector',
       items: [
         {
@@ -840,7 +862,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
             'Daily 8:00 AM owner summary of bookings and ad sources',
           ],
           artifactTitle: 'Clinic Summary on Your Phone',
-          artifactSubtitle: 'Delivered every day at 8:00 AM',
+          artifactSubtitle: 'Simulated demo with sample data · Delivered daily 8:00 AM',
           beforeItems: [
             'Nighttime messages wait until noon and bookings slip away',
             'Receptionists exhausted answering the same questions daily',
@@ -871,7 +893,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
             'Spot slow-moving products freezing your working capital',
           ],
           artifactTitle: 'Morning Cost & Cashflow Report',
-          artifactSubtitle: 'Exact margins without messy spreadsheets',
+          artifactSubtitle: 'Simulated demo with sample data · Zero messy spreadsheets',
           beforeItems: [
             'Manual cost guesses risking hidden margin losses',
             'Dead stock sitting in warehouses tying up cash unnoticed',
@@ -902,7 +924,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
             'Clear tracking of which ads bring real buyers vs. casual clicks',
           ],
           artifactTitle: 'Active Deals & Viewings Tracker',
-          artifactSubtitle: 'Instant 24/7 lead response',
+          artifactSubtitle: 'Simulated demo with sample data · 24/7 automated response',
           beforeItems: [
             'Serious buyer numbers buried in busy daily phone calls',
             'Slow brochure replies cooling down eager buyers',
@@ -933,7 +955,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
             'Post-trip or graduation follow-up to boost referrals and repeat sales',
           ],
           artifactTitle: 'Enrollment & Peak Load Monitor',
-          artifactSubtitle: 'Scale peak campaigns without extra staff',
+          artifactSubtitle: 'Simulated demo with sample data · Scale campaigns smoothly',
           beforeItems: [
             'Reply speed crashes during ad campaigns or holiday seasons',
             'Documents and receipts misplaced across staff WhatsApp chats',
@@ -1015,38 +1037,38 @@ export const CONTENT: Record<Lang, ContentBundle> = {
         },
       ],
       securityKicker: 'Data Privacy & Protection',
-      securityTitle: 'Your business data belongs solely to you — protected and compliant',
-      securityLaw: 'Compliant with Jordan Personal Data Protection Law No. (24) of 2023',
+      securityTitle: 'Your business data stays isolated, encrypted, and governed by strict access controls',
+      securityLaw: 'Engineered around data minimization and RBAC principles aligned with Jordan PDPL No. 24 of 2023',
       securityRules: [
         {
           num: '01',
           title: 'Trusted Sign-In Protection',
-          desc: 'We use proven global login security instead of weak custom passwords.',
+          desc: 'We rely on proven authentication providers instead of fragile custom password setups.',
         },
         {
           num: '02',
           title: 'Strict Staff Permissions',
-          desc: 'Every employee only accesses the exact records required for their role.',
+          desc: 'Role-Based Access Control (RBAC / RLS) ensures each staff member only accesses records required for their role.',
         },
         {
           num: '03',
-          title: 'Protected Calculations',
-          desc: 'All prices, costs, and totals are verified securely behind the scenes against tampering.',
+          title: 'Backend-Verified Calculations',
+          desc: 'Prices, costs, and totals are calculated and verified on the backend rather than trusting client-side inputs.',
         },
         {
           num: '04',
           title: 'Encrypted & Backed Up',
-          desc: 'Zero unnecessary storage of sensitive card data, with encrypted backups.',
+          desc: 'Minimal storage of sensitive records, encrypted transport, and scheduled backups scoped to your system.',
         },
         {
           num: '05',
           title: 'Pre-Launch Quality Audit',
-          desc: 'Every step and connection is thoroughly verified before your team goes live.',
+          desc: 'Every workflow and integration is tested under realistic scenarios before your team goes live.',
         },
       ],
       pricingKicker: 'Investment & Return',
       pricingTitle: 'Clear pricing—less than the cost of one full-time hire',
-      pricingAnchor: 'When your system stops 1,000+ JOD in monthly leaks, the monthly plan pays for itself in the first week.',
+      pricingAnchor: 'When your system recovers missed leads and hours exceeding its cost, the monthly plan pays for itself quickly.',
       pricingTiers: [
         {
           name: 'Custom Setup & Build',
@@ -1058,7 +1080,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
           name: 'Monthly Care & Stability',
           cadence: 'Fixed monthly fee',
           figure: '250 – 600 JOD / mo',
-          desc: 'Covers 24/7 uptime monitoring, ongoing maintenance, updates, and direct support.',
+          desc: 'Covers automated 24/7 health monitoring, routine maintenance, updates, and direct founder support during business hours (with critical issue response per SLA).',
         },
         {
           name: 'Future Expansions',
@@ -1067,6 +1089,13 @@ export const CONTENT: Record<Lang, ContentBundle> = {
           desc: 'Add new branches, departments, or custom reports independently as you scale.',
         },
       ],
+      founder: {
+        kicker: 'Direct Builder Access',
+        title: 'Work directly with the founder & systems engineer',
+        body: 'I’m the founder of dabbrha and the engineer personally responsible for auditing your workflows, building your system, and supporting it post-launch. You communicate directly with the builder from day one—no middlemen or account managers.',
+        badge: 'Forward Deployed Engineering (FDE) · Amman, Jordan',
+        cta: 'Message Me Directly',
+      },
     },
     initiative: {
       kicker: 'Our Community Mission',
@@ -1111,7 +1140,7 @@ export const CONTENT: Record<Lang, ContentBundle> = {
         },
         {
           q: 'How does dabbrha guarantee data security and privacy?',
-          a: 'dabbrha enforces strict Role-Based Access Control (RBAC / RLS), backend-verified calculations and business logic rather than client-side checks, minimal sensitive data storage, encrypted backups, and full compliance with Jordan Personal Data Protection Law No. (24) of 2023.',
+          a: 'dabbrha enforces strict Role-Based Access Control (RBAC / RLS), backend-verified calculations and business logic rather than client-side checks, minimal sensitive data storage, and encrypted backups aligned with Jordan Personal Data Protection Law No. (24) of 2023 principles.',
         },
         {
           q: 'How does dabbrha pricing work?',
@@ -1126,13 +1155,13 @@ export const CONTENT: Record<Lang, ContentBundle> = {
     footer: {
       brandLine: 'dabbrha · دبّرها',
       tagline: 'Amman, Jordan · Custom Operational Systems, AI Automation & Analytics (ASaaS | FDE)',
-      contactLabel: 'Contact Our Team',
+      contactLabel: 'Message Me Directly',
     },
     modal: {
       modeBusiness: 'Free Business Audit',
       modeWorkshop: 'Free Youth Workshop',
       titleBusiness: 'Book Your Free Business Audit',
-      subtitleBusiness: 'Pick your industry and share your biggest daily bottleneck. We’ll reach out within hours to schedule a short call.',
+      subtitleBusiness: 'Pick your industry and share your biggest daily bottleneck. I’ll reach out directly within hours to schedule a short call.',
       titleWorkshop: 'Register for the Free Workshop',
       subtitleWorkshop: '100% free practical workshops on building real AI systems. Leave your details to receive the next cohort invite.',
       sectorLabel: 'Your Industry',
@@ -1147,8 +1176,9 @@ export const CONTENT: Record<Lang, ContentBundle> = {
       validationError: 'Please add details, a valid phone number, and a valid email address.',
       submitError: 'Could not save automatically right now. Please retry or send directly via WhatsApp.',
       successTitle: 'Request Received!',
-      successBody: 'Your request has been logged with our team—expect a direct reply within 6 business hours, or continue immediately on WhatsApp.',
+      successBody: 'Your request has been logged—I’ll reach out personally within 6 business hours, or you can continue immediately on WhatsApp.',
       whatsappDirect: 'Send Summary on WhatsApp',
+      privacyNote: 'Privacy notice: Your contact details are used solely to coordinate your audit or workshop invite and are never shared with third parties.',
       close: 'Close',
     },
   },

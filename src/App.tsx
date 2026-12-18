@@ -137,7 +137,7 @@ export default function App() {
             onSelectSectorForBooking={(sector) => openBusinessBooking(sector)}
           />
 
-          <MethodologySection t={t} lang={lang} />
+          <MethodologySection t={t} lang={lang} onBookDirect={() => openBusinessBooking()} />
 
           <FAQSection t={t} />
 

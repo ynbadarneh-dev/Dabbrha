@@ -40,13 +40,15 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
   const [mins, setMins] = useState(6);
   const [dealJod, setDealJod] = useState(180);
   const [leakPct, setLeakPct] = useState(20);
+  const [closePct, setClosePct] = useState(30);
 
   const [activePillar, setActivePillar] = useState<LeakagePillarId>('manual');
   const [flowMode, setFlowMode] = useState<'before' | 'after'>('after');
 
   const monthlyHours = Math.round(((weekly * mins) / 60) * 4.33);
-  const monthlyLoss = Math.round(weekly * 4.33 * (leakPct / 100) * dealJod);
+  const monthlyLoss = Math.round(weekly * 4.33 * (leakPct / 100) * (closePct / 100) * dealJod);
   const staffEquivalent = (monthlyHours / 160).toFixed(1);
+  const leakBarPct = Math.min(100, Math.max(8, Math.round((leakPct * closePct) / 15)));
 
   const handlePresetSelect = (presetId: SectorId) => {
     const found = t.leakage.presets.find((p) => p.id === presetId);
@@ -56,6 +58,7 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
     setMins(found.mins);
     setDealJod(found.dealJod);
     setLeakPct(found.leakPct);
+    setClosePct(found.closePct);
   };
 
   const currentPillar =
@@ -65,8 +68,8 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
   const handleBookCalculated = () => {
     const summary =
       lang === 'ar'
-        ? `تقدير الخسارة الشهرية: ${monthlyHours} ساعة مهدورة وحوالي ${monthlyLoss.toLocaleString('en-US')} د.أ/شهر (${weekly} معاملة أسبوعياً).`
-        : `Estimated monthly loss: ${monthlyHours} wasted hrs and ~${monthlyLoss.toLocaleString('en-US')} JOD/mo (${weekly} weekly inquiries).`;
+        ? `تقدير الإيرادات المعرّضة للتسرب: ${monthlyHours} ساعة مهدورة وحوالي ${monthlyLoss.toLocaleString('en-US')} د.أ/شهر (${weekly} معاملة أسبوعياً، تحويل ${closePct}%).`
+        : `Estimated monthly revenue at risk: ${monthlyHours} wasted hrs and ~${monthlyLoss.toLocaleString('en-US')} JOD/mo (${weekly} weekly inquiries, ${closePct}% close rate).`;
     onBookWithContext(selectedPreset, summary);
   };
 
@@ -111,22 +114,29 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
                       key={preset.id}
                       type="button"
                       onClick={() => handlePresetSelect(preset.id)}
-                      className={`min-h-[42px] px-3 py-2 text-xs sm:text-sm font-semibold border transition-colors duration-150 whitespace-nowrap cursor-pointer ${
+                      className={`relative min-h-[42px] px-3 py-2 text-xs sm:text-sm font-semibold border transition-colors duration-150 whitespace-nowrap cursor-pointer ${
                         active
-                          ? 'bg-[#0F1B2D] text-[#F6F1E7] border-[#0F1B2D] dark:bg-[#E0BE6A] dark:text-[#0F1B2D] dark:border-[#E0BE6A]'
+                          ? 'border-[#0F1B2D] dark:border-[#E0BE6A] text-[#F6F1E7] dark:text-[#0F1B2D]'
                           : 'bg-transparent text-[var(--ink-muted)] border-[var(--border-hairline)] hover:border-[var(--gold-bright)] hover:text-[var(--ink)]'
                       }`}
                     >
-                      {preset.label}
+                      {active && (
+                        <motion.span
+                          layoutId="leakage-preset-pill"
+                          transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                          className="absolute inset-0 bg-[#0F1B2D] dark:bg-[#E0BE6A]"
+                        />
+                      )}
+                      <span className="relative z-10">{preset.label}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {/* Slider 1 */}
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-2">
+                  <div className="flex items-center justify-between gap-3 mb-1.5">
                     <label htmlFor="sl-weekly" className="text-xs sm:text-sm font-medium text-[var(--ink)]">
                       {t.leakage.sliders.weekly}
                     </label>
@@ -148,7 +158,7 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
 
                 {/* Slider 2 */}
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-2">
+                  <div className="flex items-center justify-between gap-3 mb-1.5">
                     <label htmlFor="sl-mins" className="text-xs sm:text-sm font-medium text-[var(--ink)]">
                       {t.leakage.sliders.mins}
                     </label>
@@ -170,7 +180,7 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
 
                 {/* Slider 3 */}
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-2">
+                  <div className="flex items-center justify-between gap-3 mb-1.5">
                     <label htmlFor="sl-deal" className="text-xs sm:text-sm font-medium text-[var(--ink)]">
                       {t.leakage.sliders.dealJod}
                     </label>
@@ -192,7 +202,7 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
 
                 {/* Slider 4 */}
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-2">
+                  <div className="flex items-center justify-between gap-3 mb-1.5">
                     <label htmlFor="sl-leak" className="text-xs sm:text-sm font-medium text-[var(--ink)]">
                       {t.leakage.sliders.leakPct}
                     </label>
@@ -208,6 +218,28 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
                     step={1}
                     value={leakPct}
                     onChange={(e) => setLeakPct(Number(e.target.value))}
+                    className="dab-slider"
+                  />
+                </div>
+
+                {/* Slider 5: Expected Conversion Rate */}
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-1.5">
+                    <label htmlFor="sl-close" className="text-xs sm:text-sm font-medium text-[var(--ink)]">
+                      {t.leakage.sliders.closePct}
+                    </label>
+                    <span className="font-mono-tabular text-sm font-bold text-[var(--gold)] shrink-0">
+                      {closePct}%
+                    </span>
+                  </div>
+                  <input
+                    id="sl-close"
+                    type="range"
+                    min={5}
+                    max={60}
+                    step={5}
+                    value={closePct}
+                    onChange={(e) => setClosePct(Number(e.target.value))}
                     className="dab-slider"
                   />
                 </div>
@@ -232,6 +264,18 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
                     {t.leakage.metrics.jodUnit}
                   </span>
                 </div>
+
+                {/* Real-time animated leakage gauge */}
+                <div className="mt-3 h-1.5 w-full bg-[#1B2C45] overflow-hidden" aria-hidden="true">
+                  <motion.div
+                    className="h-full bg-[#E0BE6A]"
+                    animate={{ width: `${leakBarPct}%` }}
+                    transition={{ type: 'spring', stiffness: 220, damping: 26 }}
+                  />
+                </div>
+                <p className="text-[11px] text-[#B9B19A] mt-2 leading-relaxed">
+                  {t.leakage.metrics.disclaimer}
+                </p>
               </div>
 
               <div className="pb-5 border-b border-[#283A56]">
@@ -282,29 +326,43 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
               {t.leakage.pillarsTitle}
             </h3>
 
-            {/* Before vs After Flow Mode Switch */}
+            {/* Before vs After Flow Mode Switch with Spring Pill */}
             <div className="inline-flex p-1 bg-[var(--surface)] border border-[var(--border-hairline)]">
               <button
                 type="button"
                 onClick={() => setFlowMode('before')}
-                className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer ${
+                className={`relative min-h-[38px] px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer ${
                   flowMode === 'before'
-                    ? 'bg-[#0F1B2D] text-[#F6F1E7] dark:bg-[#E0BE6A] dark:text-[#0F1B2D]'
+                    ? 'text-[#F6F1E7] dark:text-[#0F1B2D]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 }`}
               >
-                {t.leakage.modeBefore}
+                {flowMode === 'before' && (
+                  <motion.span
+                    layoutId="leakage-mode-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    className="absolute inset-0 bg-[#0F1B2D] dark:bg-[#E0BE6A]"
+                  />
+                )}
+                <span className="relative z-10">{t.leakage.modeBefore}</span>
               </button>
               <button
                 type="button"
                 onClick={() => setFlowMode('after')}
-                className={`min-h-[38px] px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer ${
+                className={`relative min-h-[38px] px-3 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer ${
                   flowMode === 'after'
-                    ? 'bg-[#0F1B2D] text-[#F6F1E7] dark:bg-[#E0BE6A] dark:text-[#0F1B2D]'
+                    ? 'text-[#F6F1E7] dark:text-[#0F1B2D]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 }`}
               >
-                {t.leakage.modeAfter}
+                {flowMode === 'after' && (
+                  <motion.span
+                    layoutId="leakage-mode-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    className="absolute inset-0 bg-[#0F1B2D] dark:bg-[#E0BE6A]"
+                  />
+                )}
+                <span className="relative z-10">{t.leakage.modeAfter}</span>
               </button>
             </div>
           </div>
@@ -318,13 +376,20 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
                   key={p.id}
                   type="button"
                   onClick={() => setActivePillar(p.id)}
-                  className={`min-h-[44px] px-3 py-2.5 text-start text-xs sm:text-sm font-semibold border transition-colors duration-150 cursor-pointer ${
+                  className={`relative min-h-[44px] px-3 py-2.5 text-start text-xs sm:text-sm font-semibold border transition-colors duration-150 cursor-pointer ${
                     active
-                      ? 'bg-[#0F1B2D] text-[#F6F1E7] border-[#0F1B2D] dark:bg-[#E0BE6A] dark:text-[#0F1B2D] dark:border-[#E0BE6A]'
+                      ? 'border-[#0F1B2D] dark:border-[#E0BE6A] text-[#F6F1E7] dark:text-[#0F1B2D]'
                       : 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border-hairline)] hover:border-[var(--gold-bright)]'
                   }`}
                 >
-                  {p.tab}
+                  {active && (
+                    <motion.span
+                      layoutId="leakage-pillar-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute inset-0 bg-[#0F1B2D] dark:bg-[#E0BE6A]"
+                    />
+                  )}
+                  <span className="relative z-10">{p.tab}</span>
                 </button>
               );
             })}
@@ -352,6 +417,7 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
                       <motion.div
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
+                        whileHover={{ y: -3 }}
                         transition={{ duration: 0.25, delay: idx * 0.08 }}
                         className={`p-3.5 sm:p-4 border text-center font-medium text-sm ${
                           flowMode === 'after'
@@ -367,11 +433,20 @@ export function LeakageSection({ t, lang, onBookWithContext }: LeakageSectionPro
 
                       {idx < 2 && (
                         <div className="hidden md:flex justify-center text-[var(--gold)]">
-                          {isRtl ? (
-                            <ArrowLeft className="w-5 h-5" />
-                          ) : (
-                            <ArrowRight className="w-5 h-5" />
-                          )}
+                          <motion.div
+                            animate={
+                              flowMode === 'after'
+                                ? { x: isRtl ? [0, -5, 0] : [0, 5, 0], opacity: [0.55, 1, 0.55] }
+                                : { opacity: 0.45 }
+                            }
+                            transition={{ duration: 1.5, repeat: Infinity, delay: idx * 0.35 }}
+                          >
+                            {isRtl ? (
+                              <ArrowLeft className="w-5 h-5" />
+                            ) : (
+                              <ArrowRight className="w-5 h-5" />
+                            )}
+                          </motion.div>
                         </div>
                       )}
                     </div>

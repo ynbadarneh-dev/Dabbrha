@@ -55,18 +55,20 @@ export function HeroSection({
           </p>
 
           <div className="flex items-center gap-2">
-            <button
+            <motion.button
               type="button"
               onClick={onToggleLang}
+              whileTap={{ scale: 0.96 }}
               className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 py-1.5 text-xs font-semibold border border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--gold-bright)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Globe className="w-3.5 h-3.5 text-[var(--gold)]" />
               <span>{t.langToggle}</span>
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               type="button"
               onClick={onToggleTheme}
+              whileTap={{ scale: 0.96 }}
               aria-label={isDark ? t.themeLight : t.themeDark}
               className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 py-1.5 text-xs font-semibold border border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--gold-bright)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
@@ -76,7 +78,7 @@ export function HeroSection({
                 <Moon className="w-3.5 h-3.5 text-[var(--gold)]" />
               )}
               <span>{isDark ? t.themeLight : t.themeDark}</span>
-            </button>
+            </motion.button>
           </div>
         </div>
 
@@ -111,8 +113,10 @@ export function HeroSection({
                     {t.hero.primaryCta}
                   </motion.button>
 
-                  <a
+                  <motion.a
                     href="#leakage"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
                     className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm sm:text-base font-medium border border-[var(--border-hairline)] text-[var(--ink)] hover:border-[var(--gold-bright)] transition-colors duration-200 whitespace-nowrap"
                   >
                     <span>{t.hero.secondaryCta}</span>
@@ -121,7 +125,7 @@ export function HeroSection({
                     ) : (
                       <ArrowDownRight className="w-4 h-4 text-[var(--gold)]" />
                     )}
-                  </a>
+                  </motion.a>
                 </div>
 
                 {/* Risk-Reversal Reassurance */}
@@ -138,11 +142,17 @@ export function HeroSection({
                 {t.hero.notListTitle}
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm text-[var(--ink-muted)]">
-                {t.hero.notList.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
+                {t.hero.notList.map((item, idx) => (
+                  <motion.li
+                    key={item}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: 0.15 + idx * 0.08 }}
+                    className="flex items-start gap-2"
+                  >
                     <Check className="w-4 h-4 text-[var(--gold)] shrink-0 mt-1" />
                     <span className="leading-snug">{item}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             </div>
@@ -158,6 +168,16 @@ export function HeroSection({
             <div className="relative w-full bg-[var(--surface)] border border-[var(--border-hairline)] p-4 sm:p-6 flex flex-col justify-between">
               <ArchFrameCorners />
 
+              {/* Animated Top Pipeline Progress Beam */}
+              <div className="absolute top-0 inset-x-0 h-[2px] bg-[var(--border-hairline)]/40 overflow-hidden">
+                <motion.div
+                  className="h-full bg-[var(--gold-bright)] origin-start"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: activeStep / 3 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                />
+              </div>
+
               <div>
                 {/* Simulator Top Header */}
                 <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-hairline)]">
@@ -165,18 +185,24 @@ export function HeroSection({
                     <h2 className="font-display text-lg sm:text-xl font-bold text-[var(--ink)] leading-tight">
                       {t.hero.simulatorHeader}
                     </h2>
-                    <p className="text-xs text-[var(--ink-muted)] mt-0.5">
-                      {t.hero.simulatorStatus}
+                    <p className="inline-flex items-center gap-1.5 text-xs text-[var(--ink-muted)] mt-1">
+                      <span className="relative flex h-2 w-2" aria-hidden="true">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--gold-bright)] opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--gold-bright)]" />
+                      </span>
+                      <span>{t.hero.simulatorStatus}</span>
                     </p>
                   </div>
-                  <button
+                  <motion.button
                     type="button"
                     onClick={() => setRunCounter((c) => c + 1)}
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
                     className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 text-xs font-semibold border border-[var(--gold-bright)] text-[var(--gold)] hover:bg-[var(--gold-bright)]/10 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Play className="w-3 h-3" />
                     <span>{t.hero.runStepLabel}</span>
-                  </button>
+                  </motion.button>
                 </div>
 
                 {/* Scenario Selector Tabs */}
@@ -234,14 +260,14 @@ export function HeroSection({
                       </p>
                     </div>
 
-                    {/* Architectural Signal Connector */}
+                    {/* Architectural Signal Connector with Travelling Pulse */}
                     <div className="flex justify-center" aria-hidden="true">
-                      <svg width="20" height="18" viewBox="0 0 20 18" fill="none">
+                      <svg width="20" height="22" viewBox="0 0 20 22" fill="none">
                         <line
                           x1="10"
                           y1="0"
                           x2="10"
-                          y2="18"
+                          y2="22"
                           stroke="var(--border-hairline)"
                           strokeWidth="1.5"
                         />
@@ -249,27 +275,37 @@ export function HeroSection({
                           x1="10"
                           y1="0"
                           x2="10"
-                          y2="18"
+                          y2="22"
                           stroke="var(--gold-bright)"
                           strokeWidth="2"
                           initial={{ pathLength: 0 }}
                           animate={{ pathLength: 1 }}
-                          transition={{ duration: 0.4 }}
+                          transition={{ duration: 0.45 }}
+                        />
+                        <motion.circle
+                          cx="10"
+                          r="2.5"
+                          fill="var(--gold-bright)"
+                          animate={{ cy: [2, 20], opacity: [0, 1, 0] }}
+                          transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
                         />
                       </svg>
                     </div>
 
-                    {/* Engine Processing Steps */}
+                    {/* Engine Processing Steps (Interactive Click to Step) */}
                     <div className="border border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)] bg-[var(--canvas)]">
                       {activeScenario.engineSteps.map((step, sIdx) => {
                         const completed = activeStep >= sIdx + 1;
                         return (
-                          <motion.div
+                          <motion.button
                             key={step}
+                            type="button"
+                            onClick={() => setActiveStep(sIdx + 1)}
                             initial={{ opacity: 0.35 }}
                             animate={{ opacity: completed ? 1 : 0.45 }}
-                            transition={{ duration: 0.25 }}
-                            className="flex items-center gap-2.5 px-3 py-2.5 text-xs sm:text-sm"
+                            whileHover={{ x: isRtl ? -3 : 3 }}
+                            transition={{ duration: 0.22 }}
+                            className="w-full text-start flex items-center gap-2.5 px-3 py-2.5 text-xs sm:text-sm cursor-pointer"
                           >
                             <span
                               className={`w-5 h-5 flex items-center justify-center border text-[11px] font-mono-tabular shrink-0 transition-colors duration-200 ${
@@ -281,7 +317,7 @@ export function HeroSection({
                               {completed ? <Check className="w-3 h-3" /> : `0${sIdx + 1}`}
                             </span>
                             <span className="text-[var(--ink)] leading-snug">{step}</span>
-                          </motion.div>
+                          </motion.button>
                         );
                       })}
                     </div>

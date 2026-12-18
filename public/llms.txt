@@ -14,7 +14,7 @@
 1. **Rapid Field Workflow Diagnostics (التشخيص الميداني السريع):** Free 15–60 minute operational audit pinpointing the top 3 hidden revenue leaks before any build.
 2. **Custom System Architecture & Workflow Automation (التصميم المعماري والأتمتة):** 100% custom systems integrating WhatsApp, calendars, spreadsheets, e-commerce, and AI agents around your exact workflows—delivered in days, not months.
 3. **Executive Data Analytics & Morning Briefs (لوحات البيانات التنفيذية):** Real-time unit cost, net margin, slow-stock detection, and daily 8:00 AM executive profit summaries on your phone.
-4. **System Sustainability & Security Governance (الاستدامة والحوكمة الأمنية):** 24/7 monitoring, Role-Based Access Control (RBAC / RLS), backend-verified calculations, encrypted backups, and compliance with Jordan Personal Data Protection Law No. 24 of 2023.
+4. **System Sustainability & Security Governance (الاستدامة والحوكمة الأمنية):** Automated monitoring, Role-Based Access Control (RBAC / RLS), backend-verified calculations, encrypted backups, and privacy-first practices aligned with Jordan Personal Data Protection Law No. 24 of 2023 principles.
 
 ## Pricing Model
 - **Setup & Architecture Fee:** One-time custom engineering fee scoped transparently to workflow complexity.
@@ -38,7 +38,7 @@ dabbrha هي وكالة تقنية متخصصة في قطاع الأعمال (B2
 تعتمد الشركات التقليدية على بيع أنظمة ثقيلة ومكلفة بقالب واحد يجبر الشركة على التأقلم معها، بينما تفرض الأدوات الجاهزة الرخيصة حلولاً سطحية لا تراعي الخصوصية المحلية. تبني dabbrha حلاً مخصصاً 100% يندمج مع أدوات العميل الحالية (واتساب، جداول البيانات، التقويم، المتاجر الإلكترونية) باستخدام معمارية معيارية خلف الكواليس لضمان سرعة التسليم خلال أيام وليس شهوراً.
 
 ### كيف تضمن dabbrha أمان البيانات والخصوصية؟
-تطبق dabbrha معايير صارمة لعزل صلاحيات الوصول على مستوى البيانات (Role-Based Access Control / RLS)، والتحقق من المنطق والأرقام في الطبقة الخلفية (Backend) وليس في الواجهة، وتقليل تخزين البيانات الحساسة، مع الالتزام بمتطلبات قانون حماية البيانات الشخصية الأردني رقم 24 لسنة 2023.
+تطبق dabbrha معايير صارمة لعزل صلاحيات الوصول على مستوى البيانات (Role-Based Access Control / RLS)، والتحقق من المنطق والأرقام في الطبقة الخلفية (Backend) وليس في الواجهة، وتقليل تخزين البيانات الحساسة، بما ينسجم مع مبادئ حماية البيانات الشخصية في الأردن (قانون رقم 24 لسنة 2023).
 
 ### كيف تعمل هيكلة التسعير في dabbrha؟
 تعتمد dabbrha نموذجاً هجيناً شفافاً يتكون من رسوم تأسيس وهندسة مخصصة (Setup & Architecture Fee) تُحتسب حسب حجم التخصيص، يليها اشتراك شهري متكرر (Monthly Retainer) يتراوح بين 250 و600 دينار أردني شهرياً للمراقبة والاستقرار والصيانة الدورية ولا يبدأ إلا بعد قياس العائد الفعلي، مع تسعير مستقل لأي توسعات جديدة.

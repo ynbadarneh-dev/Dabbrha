@@ -37,7 +37,7 @@ export function HeroArchBackdrop() {
         viewBox="0 0 1200 720"
         fill="none"
         preserveAspectRatio="xMidYMid slice"
-        className="w-full h-full opacity-35 dark:opacity-25"
+        className="w-full h-full opacity-40 dark:opacity-30"
       >
         {/* Architectural Concentric Arches */}
         <motion.path
@@ -52,7 +52,7 @@ export function HeroArchBackdrop() {
         <motion.path
           d="M260 720 V350 C260 205 410 125 600 96 C790 125 940 205 940 350 V720"
           stroke="var(--gold-bright)"
-          strokeOpacity="0.22"
+          strokeOpacity="0.24"
           strokeWidth="1"
           strokeDasharray="4 6"
           initial={{ pathLength: 0 }}
@@ -66,18 +66,43 @@ export function HeroArchBackdrop() {
           x2="600"
           y2="720"
           stroke="var(--gold-bright)"
-          strokeOpacity="0.15"
+          strokeOpacity="0.16"
           strokeWidth="1"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: 1.2, delay: 0.1 }}
+        />
+        <motion.line
+          x1="120"
+          y1="340"
+          x2="1080"
+          y2="340"
+          stroke="var(--gold-bright)"
+          strokeOpacity="0.12"
+          strokeWidth="1"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 1.2, delay: 0.15 }}
+        />
+        {/* Slowly Rotating Outer Engineering Orbit */}
+        <motion.circle
+          cx="600"
+          cy="340"
+          r="250"
+          stroke="var(--gold-bright)"
+          strokeOpacity="0.14"
+          strokeWidth="1"
+          strokeDasharray="3 10"
+          style={{ originX: '600px', originY: '340px' }}
+          animate={{ rotate: 360 }}
+          transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
         />
         <motion.circle
           cx="600"
           cy="340"
           r="210"
           stroke="var(--gold-bright)"
-          strokeOpacity="0.14"
+          strokeOpacity="0.16"
           strokeWidth="1"
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -86,11 +111,21 @@ export function HeroArchBackdrop() {
         <motion.path
           d="M600 130 L810 340 L600 550 L390 340 Z"
           stroke="var(--gold-bright)"
-          strokeOpacity="0.14"
+          strokeOpacity="0.16"
           strokeWidth="1"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{ duration: 1.5, delay: 0.3 }}
+        />
+        {/* Pulsing Keystone Signal Node */}
+        <motion.circle
+          cx="600"
+          cy="340"
+          r="5"
+          fill="var(--gold-bright)"
+          fillOpacity="0.35"
+          animate={{ r: [4, 12, 4], fillOpacity: [0.45, 0.08, 0.45] }}
+          transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
         />
       </svg>
     </div>

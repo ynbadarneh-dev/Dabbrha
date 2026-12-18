@@ -1,17 +1,22 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ShieldCheck, UserCheck } from 'lucide-react';
 import { ContentBundle, Lang } from '../data/content';
 import { ArchFrameCorners } from './ArchMotifs';
 
 interface MethodologySectionProps {
   t: ContentBundle;
   lang: Lang;
+  onBookDirect: () => void;
 }
 
-export function MethodologySection({ t, lang }: MethodologySectionProps) {
+export function MethodologySection({ t, lang, onBookDirect }: MethodologySectionProps) {
   const [activeStageIdx, setActiveStageIdx] = useState(0);
   const currentStage = t.methodology.stages[activeStageIdx];
+  const isRtl = lang === 'ar';
+
+  const handlePrev = () => setActiveStageIdx((i) => (i === 0 ? 3 : i - 1));
+  const handleNext = () => setActiveStageIdx((i) => (i === 3 ? 0 : i + 1));
 
   return (
     <section
@@ -45,17 +50,26 @@ export function MethodologySection({ t, lang }: MethodologySectionProps) {
             {t.methodology.stages.map((stage, idx) => {
               const active = idx === activeStageIdx;
               return (
-                <button
+                <motion.button
                   key={stage.num}
                   type="button"
                   onClick={() => setActiveStageIdx(idx)}
+                  whileHover={{ x: isRtl ? -3 : 3 }}
+                  transition={{ duration: 0.16 }}
                   className={`relative w-full text-start p-4 sm:p-5 border transition-colors duration-200 cursor-pointer ${
                     active
-                      ? 'bg-[#0F1B2D] text-[#F6F1E7] border-[#0F1B2D] dark:bg-[#15243B] dark:border-[#E0BE6A]'
+                      ? 'border-[#0F1B2D] dark:border-[#E0BE6A] text-[#F6F1E7]'
                       : 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border-hairline)] hover:border-[var(--gold-bright)]'
                   }`}
                 >
-                  <div className="flex items-baseline gap-3.5">
+                  {active && (
+                    <motion.span
+                      layoutId="methodology-stage-bg"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute inset-0 bg-[#0F1B2D] dark:bg-[#15243B]"
+                    />
+                  )}
+                  <div className="relative z-10 flex items-baseline gap-3.5">
                     <span
                       className={`font-display text-2xl sm:text-3xl font-bold leading-none shrink-0 ${
                         active ? 'text-[#E0BE6A]' : 'text-[var(--gold)]'
@@ -76,7 +90,7 @@ export function MethodologySection({ t, lang }: MethodologySectionProps) {
                       </p>
                     </div>
                   </div>
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -84,6 +98,15 @@ export function MethodologySection({ t, lang }: MethodologySectionProps) {
           {/* Stage Architectural Deliverable Blueprint */}
           <div className="lg:col-span-6 relative bg-[var(--surface)] border border-[var(--border-hairline)] p-5 sm:p-8 flex flex-col justify-between">
             <ArchFrameCorners />
+
+            {/* Animated stage progress bar */}
+            <div className="absolute top-0 inset-x-0 h-[2px] bg-[var(--border-hairline)]/40 overflow-hidden">
+              <motion.div
+                className="h-full bg-[var(--gold-bright)] origin-start"
+                animate={{ scaleX: (activeStageIdx + 1) / 4 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+              />
+            </div>
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -99,9 +122,28 @@ export function MethodologySection({ t, lang }: MethodologySectionProps) {
                     <span className="text-xs font-semibold text-[var(--gold)]">
                       {t.methodology.architectureNote}
                     </span>
-                    <span className="font-mono-tabular text-xs text-[var(--ink-muted)]">
-                      {currentStage.num} / 04
-                    </span>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handlePrev}
+                        aria-label="Previous stage"
+                        className="w-7 h-7 flex items-center justify-center border border-[var(--border-hairline)] hover:border-[var(--gold-bright)] text-[var(--ink)] cursor-pointer transition-colors"
+                      >
+                        {isRtl ? <ArrowRight className="w-3.5 h-3.5" /> : <ArrowLeft className="w-3.5 h-3.5" />}
+                      </button>
+                      <span className="font-mono-tabular text-xs text-[var(--ink-muted)]">
+                        {currentStage.num} / 04
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleNext}
+                        aria-label="Next stage"
+                        className="w-7 h-7 flex items-center justify-center border border-[var(--border-hairline)] hover:border-[var(--gold-bright)] text-[var(--ink)] cursor-pointer transition-colors"
+                      >
+                        {isRtl ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+                      </button>
+                    </div>
                   </div>
 
                   <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink)] ltr:leading-[1.2] rtl:leading-[1.55] mb-2.5">
@@ -118,7 +160,7 @@ export function MethodologySection({ t, lang }: MethodologySectionProps) {
                     {currentStage.deliverables.map((del, dIdx) => (
                       <motion.li
                         key={del}
-                        initial={{ opacity: 0, x: lang === 'ar' ? 8 : -8 }}
+                        initial={{ opacity: 0, x: isRtl ? 8 : -8 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.22, delay: dIdx * 0.05 }}
                         className="flex items-start gap-2.5 text-sm sm:text-base text-[var(--ink)]"
@@ -163,8 +205,9 @@ export function MethodologySection({ t, lang }: MethodologySectionProps) {
                 key={rule.num}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -4 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.3, delay: idx * 0.04 }}
+                transition={{ duration: 0.25, delay: idx * 0.04 }}
                 className="p-4 sm:p-5 bg-[var(--surface)] border border-[var(--border-hairline)] hover:border-[var(--gold-bright)] transition-colors duration-200"
               >
                 <span className="font-mono-tabular text-xs font-semibold text-[var(--gold)]">
@@ -180,6 +223,44 @@ export function MethodologySection({ t, lang }: MethodologySectionProps) {
             ))}
           </div>
         </div>
+
+        {/* Direct Founder & Systems Engineer Spotlight */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="relative mb-14 sm:mb-20 p-6 sm:p-9 bg-[#0F1B2D] dark:bg-[var(--surface)] text-[#F6F1E7] dark:text-[var(--ink)] border border-[#283A56] dark:border-[var(--border-hairline)]"
+        >
+          <ArchFrameCorners />
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#E0BE6A] mb-2">
+                <UserCheck className="w-4 h-4" />
+                <span>{t.methodology.founder.kicker}</span>
+              </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F6F1E7] ltr:leading-[1.2] rtl:leading-[1.55] mb-2.5">
+                {t.methodology.founder.title}
+              </h3>
+              <p className="text-sm sm:text-base text-[#CFC6AE] leading-relaxed mb-3">
+                {t.methodology.founder.body}
+              </p>
+              <span className="inline-block font-mono-tabular text-xs text-[#E0BE6A] border border-[#283A56] bg-[#15243B] px-3 py-1">
+                {t.methodology.founder.badge}
+              </span>
+            </div>
+
+            <motion.button
+              type="button"
+              onClick={onBookDirect}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className="w-full lg:w-auto min-h-[48px] px-7 py-3.5 bg-[#E0BE6A] text-[#0F1B2D] font-semibold text-sm sm:text-base hover:bg-[#ECD084] transition-colors shrink-0 cursor-pointer"
+            >
+              {t.methodology.founder.cta}
+            </motion.button>
+          </div>
+        </motion.div>
 
         {/* Transparent Partnership & Cognitive Anchoring */}
         <div className="pt-12 sm:pt-16 border-t border-[var(--border-hairline)]">
@@ -197,8 +278,10 @@ export function MethodologySection({ t, lang }: MethodologySectionProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {t.methodology.pricingTiers.map((tier, idx) => (
-              <div
+              <motion.div
                 key={tier.name}
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.2 }}
                 className={`p-5 sm:p-7 border flex flex-col justify-between ${
                   idx === 1
                     ? 'bg-[#0F1B2D] dark:bg-[var(--surface-muted)] text-[#F6F1E7] dark:text-[var(--ink)] border-[#283A56] dark:border-[var(--gold-bright)]'
@@ -233,7 +316,7 @@ export function MethodologySection({ t, lang }: MethodologySectionProps) {
                     {tier.desc}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

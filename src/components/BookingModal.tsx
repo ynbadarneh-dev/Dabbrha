@@ -91,9 +91,10 @@ export function BookingModal({
 
     try {
       if (LEADS_WEBHOOK_URL) {
-        await fetch(LEADS_WEBHOOK_URL, {
+        const isAppsScript = LEADS_WEBHOOK_URL.includes('script.google.com');
+        const res = await fetch(LEADS_WEBHOOK_URL, {
           method: 'POST',
-          mode: 'no-cors',
+          mode: isAppsScript ? 'no-cors' : 'cors',
           body: new URLSearchParams({
             mode,
             sector: mode === 'business' ? sector : 'workshop',
@@ -105,6 +106,9 @@ export function BookingModal({
             sent: new Date().toISOString(),
           }),
         });
+        if (!isAppsScript && !res.ok) {
+          throw new Error('Request rejected by backend');
+        }
       }
       setSubmitted(true);
     } catch {
@@ -346,6 +350,10 @@ export function BookingModal({
                     ? t.modal.submitBusiness
                     : t.modal.submitWorkshop}
                 </button>
+
+                <p className="text-[11px] text-[var(--ink-muted)] leading-relaxed text-center pt-1">
+                  {t.modal.privacyNote}
+                </p>
               </form>
             )}
           </motion.div>

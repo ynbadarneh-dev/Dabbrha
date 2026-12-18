@@ -119,13 +119,15 @@ export function SectorsSection({
               </div>
 
               <div className="pt-5 border-t border-[#283A56]">
-                <button
+                <motion.button
                   type="button"
                   onClick={() => onSelectSectorForBooking(activeSector.id)}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
                   className="w-full sm:w-auto min-h-[46px] px-6 py-3 bg-[#E0BE6A] text-[#0F1B2D] font-semibold text-sm sm:text-base hover:bg-[#ECD084] transition-colors duration-150 cursor-pointer"
                 >
                   {t.sectors.ctaLabel}
-                </button>
+                </motion.button>
               </div>
             </div>
 
@@ -140,8 +142,12 @@ export function SectorsSection({
                     <h4 className="font-display text-lg sm:text-xl font-bold text-[#F6F1E7]">
                       {activeSector.artifactTitle}
                     </h4>
-                    <p className="text-xs text-[#B9B19A] mt-0.5">
-                      {activeSector.artifactSubtitle}
+                    <p className="inline-flex items-center gap-1.5 text-xs text-[#B9B19A] mt-1">
+                      <span className="relative flex h-2 w-2" aria-hidden="true">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E0BE6A] opacity-70" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E0BE6A]" />
+                      </span>
+                      <span>{activeSector.artifactSubtitle}</span>
                     </p>
                   </div>
 
@@ -149,24 +155,40 @@ export function SectorsSection({
                     <button
                       type="button"
                       onClick={() => setViewTab('brief')}
-                      className={`min-h-[36px] px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`relative min-h-[36px] px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                         viewTab === 'brief'
-                          ? 'bg-[#E0BE6A] text-[#0F1B2D]'
+                          ? 'text-[#0F1B2D]'
                           : 'text-[#CFC6AE] hover:text-[#F6F1E7]'
                       }`}
                     >
-                      {t.sectors.briefLabel}
+                      {viewTab === 'brief' && (
+                        <motion.span
+                          layoutId="sector-view-pill"
+                          transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                          className="absolute inset-0 bg-[#E0BE6A]"
+                        />
+                      )}
+                      <span className="relative z-10">{t.sectors.briefLabel}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setViewTab('compare')}
-                      className={`min-h-[36px] px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`relative min-h-[36px] px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                         viewTab === 'compare'
-                          ? 'bg-[#E0BE6A] text-[#0F1B2D]'
+                          ? 'text-[#0F1B2D]'
                           : 'text-[#CFC6AE] hover:text-[#F6F1E7]'
                       }`}
                     >
-                      {t.sectors.beforeLabel} / {t.sectors.afterLabel}
+                      {viewTab === 'compare' && (
+                        <motion.span
+                          layoutId="sector-view-pill"
+                          transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                          className="absolute inset-0 bg-[#E0BE6A]"
+                        />
+                      )}
+                      <span className="relative z-10">
+                        {t.sectors.beforeLabel} / {t.sectors.afterLabel}
+                      </span>
                     </button>
                   </div>
                 </div>
@@ -188,10 +210,14 @@ export function SectorsSection({
 
                       {/* 3 KPI Metrics */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        {activeSector.briefMetrics.map((metric) => (
-                          <div
+                        {activeSector.briefMetrics.map((metric, mIdx) => (
+                          <motion.div
                             key={metric.label}
-                            className="p-3.5 sm:p-4 bg-[#15243B] border border-[#283A56] flex sm:block items-center justify-between gap-2"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            whileHover={{ y: -3 }}
+                            transition={{ duration: 0.24, delay: mIdx * 0.06 }}
+                            className="p-3.5 sm:p-4 bg-[#15243B] border border-[#283A56] hover:border-[#E0BE6A]/60 transition-colors flex sm:block items-center justify-between gap-2"
                           >
                             <div>
                               <div className="text-xs text-[#B9B19A] sm:mb-1.5">
@@ -204,17 +230,22 @@ export function SectorsSection({
                             <div className="font-mono-tabular text-xs font-semibold text-[#E0BE6A] sm:mt-1 shrink-0">
                               {metric.delta}
                             </div>
-                          </div>
+                          </motion.div>
                         ))}
                       </div>
 
                       {/* Actionable Alert */}
-                      <div className="p-3.5 sm:p-4 bg-[#15243B] border border-[#E0BE6A]/50 flex items-start gap-2.5">
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.3, delay: 0.15 }}
+                        className="p-3.5 sm:p-4 bg-[#15243B] border border-[#E0BE6A]/50 flex items-start gap-2.5"
+                      >
                         <AlertCircle className="w-5 h-5 text-[#E0BE6A] shrink-0 mt-0.5" />
                         <p className="text-xs sm:text-sm text-[#EDE7D6] leading-relaxed">
                           {activeSector.briefAlert}
                         </p>
-                      </div>
+                      </motion.div>
                     </motion.div>
                   ) : (
                     <motion.div
